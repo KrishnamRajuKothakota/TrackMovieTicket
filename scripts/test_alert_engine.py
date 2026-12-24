@@ -6,6 +6,7 @@ import unittest
 
 from alert_engine import ShowtimeSnapshot, evaluate_alerts, format_alert_message
 from bms_local import extract_json_ld_movies, extract_json_ld_showtimes
+from district_scraper import _extract_screen_tags
 from providers import normalize_apify_bms_records
 
 
@@ -249,6 +250,14 @@ class TestAlertEngine(unittest.TestCase):
         _, triggered = evaluate_alerts([alert], snaps)
         self.assertEqual(len(triggered), 1)
         self.assertEqual(triggered[0].theatre_id, "amb-gachibowli")
+
+    def test_district_screen_tag_extraction(self):
+        self.assertIn("PXL", _extract_screen_tags("PXL AUDI 6"))
+        self.assertIn("4DX", _extract_screen_tags("AUDI 05 4DX"))
+        self.assertIn("HDR by Barco", _extract_screen_tags("SCREEN 1 HDR by Barco"))
+        self.assertIn("Dolby Cinema 2D", _extract_screen_tags("Dolby Cinema Screen"))
+        self.assertIn("PCX", _extract_screen_tags("PCX Giant Screen"))
+        self.assertIn("IMAX", _extract_screen_tags("IMAX Laser"))
 
 
 if __name__ == "__main__":

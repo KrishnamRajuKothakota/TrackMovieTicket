@@ -1,6 +1,6 @@
 {
   "city": "Hyderabad",
-  "updatedAt": "2026-12-24T16:38:05.111648+05:30",
+  "updatedAt": "2026-12-24T16:54:37.774649+05:30",
   "source": "live_district",
   "theatres": [
     {
@@ -37,6 +37,12 @@
       ]
     },
     {
+      "id": "anjali-movie-max-secunderbad-hyderabad",
+      "name": "Anjali Movie Max, Secunderbad, Hyderabad",
+      "area": "Secunderbad",
+      "formats": []
+    },
+    {
       "id": "aparna-nallagandla",
       "name": "Aparna Cinemas: Nallagandla",
       "area": "Nallagandla",
@@ -47,6 +53,12 @@
       ]
     },
     {
+      "id": "aradhana-70mm-theatre-hyderabad",
+      "name": "Aradhana 70MM Theatre, Hyderabad",
+      "area": "Hyderabad",
+      "formats": []
+    },
+    {
       "id": "asian-m-cube-attapur",
       "name": "Asian M Cube Mall: Attapur",
       "area": "Attapur",
@@ -54,6 +66,12 @@
         "2D",
         "3D"
       ]
+    },
+    {
+      "id": "asian-mukta-a2-cinemas-konark-70mm-dilsukhnagar-hyderabad",
+      "name": "Asian Mukta A2 Cinemas, Konark 70MM, Dilsukhnagar, Hyderabad",
+      "area": "Dilsukhnagar",
+      "formats": []
     },
     {
       "id": "asian-mukta-a2-cinemas-mjr-square-narapally",
@@ -72,6 +90,12 @@
         "3D",
         "Dolby Atmos"
       ]
+    },
+    {
+      "id": "bhujanga-70mm-hyderabad",
+      "name": "Bhujanga 70MM, Hyderabad",
+      "area": "Hyderabad",
+      "formats": []
     },
     {
       "id": "cine-town-indra-nagendra-karmanghat",
@@ -159,7 +183,9 @@
       "name": "Devi 70MM 4K Laser & Dolby Atmos, RTC X Roads, Hyderabad",
       "area": "Hyderabad",
       "formats": [
-        "2D"
+        "2D",
+        "4K Laser",
+        "Dolby Atmos"
       ]
     },
     {
@@ -213,7 +239,9 @@
       "area": "Hyderabad",
       "formats": [
         "2D",
-        "3D"
+        "3D",
+        "4K Laser",
+        "Dolby Atmos"
       ]
     },
     {
@@ -262,6 +290,12 @@
         "3D",
         "Insignia"
       ]
+    },
+    {
+      "id": "kumar-70mm-2k-kachiguda-hyderabad",
+      "name": "Kumar 70MM 2K, Kachiguda, Hyderabad",
+      "area": "Kachiguda",
+      "formats": []
     },
     {
       "id": "metro-theatre-70mm-bahadurpura-hyderabad",
@@ -352,6 +386,62 @@
       ]
     },
     {
+      "id": "mythri-theatres-ganesh-70mm-2k-barco-digital-projection-shamshabad",
+      "name": "Mythri Theatres Ganesh 70MM, (2K Barco Digital Projection), Shamshabad",
+      "area": "Shamshabad",
+      "formats": [
+        "Barco",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "mythri-theatres-megha-theatre-dilsukhnagar-hyderabad",
+      "name": "Mythri Theatres Megha Theatre, Dilsukhnagar, Hyderabad",
+      "area": "Dilsukhnagar",
+      "formats": []
+    },
+    {
+      "id": "mythri-theatres-sampoorna-70mm-4k-laser-barco-projection-vanastalipuram",
+      "name": "Mythri Theatres Sampoorna 70MM 4K Laser Barco Projection, Vanastalipuram",
+      "area": "Vanastalipuram",
+      "formats": [
+        "4K Laser",
+        "Barco"
+      ]
+    },
+    {
+      "id": "mythri-theatres-shiva-ganga-newly-renovated-ganga-4k-laser-64-channel-dolby-atmos",
+      "name": "Mythri Theatres Shiva Ganga (Newly Renovated Ganga 4K Laser, 64 Channel Dolby Atmos)",
+      "area": "64 Channel Dolby Atmos)",
+      "formats": [
+        "4K Laser",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "mythri-theatres-jagadamba-theatre-dolby-atmos-2k-ghatkesar-hyderabad",
+      "name": "Mythri Theatres, Jagadamba Theatre Dolby Atmos 2K, Ghatkesar, Hyderabad",
+      "area": "Ghatkesar",
+      "formats": [
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "mythri-theatres-vimal-70mm-ac-4k-laser-dolby-atmos-balanagar-newly-renovated-hyderabad",
+      "name": "Mythri Theatres, Vimal 70MM AC 4K Laser Dolby Atmos, Balanagar(Newly Renovated), Hyderabad",
+      "area": "Balanagar(Newly Renovated)",
+      "formats": [
+        "4K Laser",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "nartaki-theatre-alwal-hyderabad",
+      "name": "Nartaki Theatre, Alwal, Hyderabad",
+      "area": "Alwal",
+      "formats": []
+    },
+    {
       "id": "pvr-atrium-mall-gachibowli-hyderabad",
       "name": "PVR Atrium Mall, Gachibowli, Hyderabad",
       "area": "Hyderabad",
@@ -384,6 +474,7 @@
       "area": "Hyderabad",
       "formats": [
         "2D",
+        "4DX",
         "4DX-2D",
         "MS INFINITY VISION",
         "MS INFINITY VISION 4DX-3D"
@@ -395,7 +486,8 @@
       "area": "Hyderabad",
       "formats": [
         "2D",
-        "MS INFINITY VISION 3D"
+        "MS INFINITY VISION 3D",
+        "PXL"
       ]
     },
     {
@@ -424,6 +516,7 @@
       "formats": [
         "2D",
         "3D",
+        "4DX",
         "4DX-2D",
         "MS INFINITY VISION 4DX-3D"
       ]
@@ -461,9 +554,12 @@
       "area": "Hyderabad",
       "formats": [
         "2D",
+        "4DX",
         "4DX-2D",
+        "LUXE",
         "MS INFINITY VISION 3D",
-        "MS INFINITY VISION 4DX-3D"
+        "MS INFINITY VISION 4DX-3D",
+        "PXL"
       ]
     },
     {
@@ -542,6 +638,12 @@
       ]
     },
     {
+      "id": "rajdhani-70mm-2k-dolby-7-1-hyderabad",
+      "name": "Rajdhani 70MM 2K Dolby 7.1, Hyderabad",
+      "area": "Hyderabad",
+      "formats": []
+    },
+    {
       "id": "rajdhani-deluxe-2k-dolby-7-1-dilsukhnagar-hyderabad",
       "name": "Rajdhani Deluxe 2K Dolby 7.1, Dilsukhnagar, Hyderabad",
       "area": "Hyderabad",
@@ -562,8 +664,29 @@
       "name": "SVC Cinemas Yadagiri 70MM, 4K Laser Projection (Newly Renovated)",
       "area": "Hyderabad",
       "formats": [
-        "2D"
+        "2D",
+        "4K Laser"
       ]
+    },
+    {
+      "id": "svc-eeshwar-4k-laser-dolby-7-1-attapur-hyderabad",
+      "name": "SVC Eeshwar 4K Laser Dolby 7.1, Attapur, Hyderabad",
+      "area": "Attapur",
+      "formats": [
+        "4K Laser"
+      ]
+    },
+    {
+      "id": "svc-shiva-sakthi-theatre-kapra-hyderabad",
+      "name": "SVC Shiva Sakthi Theatre, Kapra, Hyderabad",
+      "area": "Kapra",
+      "formats": []
+    },
+    {
+      "id": "svc-sri-lakshmi-theatre-kharmanghat-hyderabad",
+      "name": "SVC Sri Lakshmi Theatre, Kharmanghat, Hyderabad",
+      "area": "Kharmanghat",
+      "formats": []
     },
     {
       "id": "svc-tirumala",
@@ -585,6 +708,18 @@
       ]
     },
     {
+      "id": "sangeetha-theatre-rc-puram-formerly-svc-sangeetha-rc-reddy-colony-hyderabad",
+      "name": "Sangeetha Theatre, RC Puram (Formerly SVC Sangeetha), RC Reddy Colony, Hyderabad",
+      "area": "RC Reddy Colony",
+      "formats": []
+    },
+    {
+      "id": "santosh-theatre-ibrahimpatnam",
+      "name": "Santosh Theatre, Ibrahimpatnam",
+      "area": "Ibrahimpatnam",
+      "formats": []
+    },
+    {
       "id": "shiva-parvathi-kphb",
       "name": "Shiva Parvathi: Kukatpally",
       "area": "Kukatpally",
@@ -594,11 +729,65 @@
       ]
     },
     {
+      "id": "shri-krishna-talkies-uppal-hyderabad",
+      "name": "Shri Krishna Talkies, Uppal, Hyderabad",
+      "area": "Uppal",
+      "formats": []
+    },
+    {
       "id": "sree-ramana-gold-4k-dolby-7-1-amberpet-hyderabad",
       "name": "Sree Ramana Gold 4K Dolby 7.1, Amberpet, Hyderabad",
       "area": "Hyderabad",
       "formats": [
-        "2D"
+        "2D",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "sree-ramana-theatre-70mm-4k-laser-dolby-7-1-amberpet",
+      "name": "Sree Ramana Theatre 70MM 4K Laser Dolby 7.1, Amberpet",
+      "area": "Amberpet",
+      "formats": [
+        "4K Laser"
+      ]
+    },
+    {
+      "id": "sree-sai-puja-theatre-2k-suraram-hyderabad",
+      "name": "Sree Sai Puja Theatre 2K, Suraram, Hyderabad",
+      "area": "Suraram",
+      "formats": []
+    },
+    {
+      "id": "sree-sai-raja-theatre-musheerabad-hyderabad",
+      "name": "Sree Sai Raja Theatre, Musheerabad, Hyderabad",
+      "area": "Musheerabad",
+      "formats": []
+    },
+    {
+      "id": "sri-lakshmi-kalamandir-70mm-a-c-alwal-hyderabad",
+      "name": "Sri Lakshmi Kalamandir 70MM A/C, Alwal, Hyderabad",
+      "area": "Alwal",
+      "formats": []
+    },
+    {
+      "id": "sri-prema-70mm-tukkuguda",
+      "name": "Sri Prema 70mm, Tukkuguda",
+      "area": "Tukkuguda",
+      "formats": []
+    },
+    {
+      "id": "sri-venkateswara-patancheru-4k-dolby-7-1-formerly-sv-cine-square-hyderabad",
+      "name": "Sri Venkateswara, Patancheru 4k Dolby 7.1 (Formerly SV Cine Square), Hyderabad",
+      "area": "Patancheru 4k Dolby 7.1 (Formerly SV Cine Square)",
+      "formats": []
+    },
+    {
+      "id": "sudarshan-35mm-4k-laser-dolby-atmos-rtc-x-roads-hyderabad",
+      "name": "Sudarshan 35MM 4K Laser & Dolby Atmos, RTC X Roads, Hyderabad",
+      "area": "RTC X Roads",
+      "formats": [
+        "4K Laser",
+        "Dolby Atmos"
       ]
     },
     {
@@ -610,6 +799,12 @@
         "3D",
         "Dolby Atmos"
       ]
+    },
+    {
+      "id": "sushma-70mm-2k-dolby-digital-vanasthalipuram-hyderabad",
+      "name": "Sushma 70MM 2K Dolby Digital, Vanasthalipuram, Hyderabad",
+      "area": "Vanasthalipuram",
+      "formats": []
     },
     {
       "id": "uk-cineplex-hyderabad",

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AlertCircle, ArrowLeft, BellRing, Check } from 'lucide-react';
+import { AlertCircle, ArrowLeft, BellRing, Check, Heart, Search } from 'lucide-react';
 import type { AlertTheatreSelection, Movie, Theatre } from '../types';
 import {
   formatFullDate,
@@ -7,6 +7,7 @@ import {
   formatWeekday,
   getAvailableDatesForMovie,
 } from '../lib/dates';
+import { loadLikedTheatres, saveLikedTheatres } from '../lib/storage';
 
 interface AlertFlowScreenProps {
   movie: Movie;
@@ -32,6 +33,26 @@ const STEP_LABELS: Record<number, string> = {
   5: 'Confirm Alert',
 };
 
+// Target premium formats users commonly wait for in Hyderabad cinemas
+const PREMIUM_TARGET_FORMATS = [
+  'HDR by Barco',
+  'HDR',
+  'Dolby Cinema 2D',
+  'Dolby Cinema',
+  'PCX',
+  'PXL',
+  'IMAX 2D',
+  'IMAX 3D',
+  '4DX',
+  '4DX 3D',
+  'EPIQ',
+  'Dolby Atmos',
+  '4K Laser',
+  '2D',
+  '3D',
+  'Any Format',
+];
+
 export function AlertFlowScreen({
   movie,
   allTheatres,
@@ -43,53 +64,108 @@ export function AlertFlowScreen({
   const [format, setFormat] = useState<string>('');
   const [date, setDate] = useState<string>('');
   const [selectedTheatreIds, setSelectedTheatreIds] = useState<string[]>([]);
+  const [likedTheatreIds, setLikedTheatreIds] = useState<string[]>(() => loadLikedTheatres());
+  const [theatreQuery, setTheatreQuery] = useState<string>('');
   const [validationError, setValidationError] = useState<string>('');
 
-  // Exact BMS-style per-language formats (never invent fake hardcoded formats)
-  const availableFormats = useMemo(() => {
+  // Exact live formats for the selected language (shown first, zero faking)
+  const liveFormats = useMemo(() => {
     if (language && movie.formatsByLanguage?.[language]) {
       return movie.formatsByLanguage[language];
     }
     return movie.formats ?? [];
   }, [language, movie.formatsByLanguage, movie.formats]);
 
+  // Premium formats not yet listed on District so user can still set an alert for HDR by Barco, PCX, Dolby Cinema 2D, PXL, IMAX, etc.
+  const extraTargetFormats = useMemo(() => {
+    const liveLower = new Set(liveFormats.map((f) => f.toLowerCase()));
+    return PREMIUM_TARGET_FORMATS.filter((f) => !liveLower.has(f.toLowerCase()));
+  }, [liveFormats]);
+
   const availableDates = useMemo(() => getAvailableDatesForMovie(movie), [movie]);
 
-  // If live feed gives exact theatres per Language|Format, filter to those
-  const movieTheatres = useMemo(() => {
+  // Set of theatre IDs currently known to screen this movie (or this exact Language+Format)
+  const screeningTheatreIds = useMemo(() => {
     const lfKey = `${language}|${format}`;
     const exactIds = movie.theatresByLanguageFormat?.[lfKey];
-    const targetIds = exactIds && exactIds.length > 0 ? exactIds : movie.theatres;
-    const allowed = new Set(targetIds);
-    const filtered = allTheatres.filter((t) => allowed.has(t.id));
-    if (filtered.length > 0) return filtered;
+    if (exactIds && exactIds.length > 0) return new Set(exactIds);
+    return new Set(movie.theatres ?? []);
+  }, [language, format, movie.theatresByLanguageFormat, movie.theatres]);
 
-    // Support dynamic theatre names/IDs returned by live Apify/SerpAPI feeds
-    if (targetIds.length > 0) {
-      return targetIds.map((id) => ({
-        id,
-        name: id,
-        area: 'Hyderabad',
-        formats: [],
-      }));
+  // ALWAYS show ALL Hyderabad theatres (never restricted to just a few!)
+  // Sort priority:
+  //   1. Liked & currently screening this movie/format (very top!)
+  //   2. Other liked theatres
+  //   3. Unliked theatres currently screening this movie/format
+  //   4. All remaining Hyderabad theatres
+  const orderedTheatres = useMemo(() => {
+    const mergedMap = new Map<string, Theatre>();
+    for (const t of allTheatres) mergedMap.set(t.id, t);
+    for (const id of movie.theatres ?? []) {
+      if (!mergedMap.has(id)) {
+        mergedMap.set(id, { id, name: id, area: 'Hyderabad', formats: [] });
+      }
     }
-    return allTheatres;
-  }, [language, format, movie.theatresByLanguageFormat, movie.theatres, allTheatres]);
+
+    const likedSet = new Set(likedTheatreIds);
+    const q = theatreQuery.trim().toLowerCase();
+
+    const list = Array.from(mergedMap.values()).filter((t) =>
+      !q ? true : t.name.toLowerCase().includes(q) || t.area.toLowerCase().includes(q)
+    );
+
+    const rank = (t: Theatre) => {
+      const liked = likedSet.has(t.id);
+      const screening = screeningTheatreIds.has(t.id);
+      if (liked && screening) return 0;
+      if (liked) return 1;
+      if (screening) return 2;
+      return 3;
+    };
+
+    return list.sort((a, b) => {
+      const ra = rank(a);
+      const rb = rank(b);
+      if (ra !== rb) return ra - rb;
+      return a.name.localeCompare(b.name);
+    });
+  }, [allTheatres, movie.theatres, likedTheatreIds, screeningTheatreIds, theatreQuery]);
+
+  const allTheatresById = useMemo(() => {
+    const map = new Map<string, Theatre>();
+    for (const t of allTheatres) map.set(t.id, t);
+    for (const t of orderedTheatres) if (!map.has(t.id)) map.set(t.id, t);
+    return map;
+  }, [allTheatres, orderedTheatres]);
 
   const selectedTheatres = useMemo<AlertTheatreSelection[]>(
     () =>
       selectedTheatreIds
-        .map((id) => movieTheatres.find((t) => t.id === id))
+        .map((id) => allTheatresById.get(id))
         .filter((t): t is Theatre => Boolean(t))
         .map((t) => ({ id: t.id, name: t.name })),
-    [selectedTheatreIds, movieTheatres]
+    [selectedTheatreIds, allTheatresById]
   );
+
+  const toggleLikeTheatre = (theatreId: string) => {
+    setLikedTheatreIds((prev) => {
+      const next = prev.includes(theatreId)
+        ? prev.filter((id) => id !== theatreId)
+        : [...prev, theatreId];
+      saveLikedTheatres(next);
+      return next;
+    });
+  };
 
   const handleSelectLanguage = (lang: string) => {
     setLanguage(lang);
     setValidationError('');
-    const nextFormats = movie.formatsByLanguage?.[lang] ?? movie.formats ?? [];
-    if (format && !nextFormats.includes(format)) {
+    const nextLive = movie.formatsByLanguage?.[lang] ?? movie.formats ?? [];
+    if (
+      format &&
+      !nextLive.includes(format) &&
+      !PREMIUM_TARGET_FORMATS.includes(format)
+    ) {
       setFormat('');
       setSelectedTheatreIds([]);
     }
@@ -185,6 +261,8 @@ export function AlertFlowScreen({
       selectedTheatreIds.length <= MAX_THEATRES) ||
     step === 5;
 
+  const likedSet = useMemo(() => new Set(likedTheatreIds), [likedTheatreIds]);
+
   return (
     <div className="animate-view flex min-h-[calc(100dvh-96px)] flex-col">
       {/* Top progress header */}
@@ -259,65 +337,72 @@ export function AlertFlowScreen({
           </div>
         )}
 
-        {/* Step 2: Format Selection (strictly filtered for selected language) */}
+        {/* Step 2: Format Selection (live formats first + premium target formats to wait for) */}
         {step === 2 && (
-          <div className="space-y-2.5">
-            {availableFormats.length === 0 ? (
-              <>
-                <p className="mb-1 rounded-xl border border-white/[0.07] bg-[#13151B] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#9B9CA4]">
-                  Formats aren't announced yet for <strong className="text-white">{movie.title}</strong> ({language}). Select <strong className="text-white">Any Format</strong> to get notified as soon as any show opens.
+          <div className="space-y-5">
+            {liveFormats.length > 0 && (
+              <div>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#34D399]">
+                  Currently listed for {language}
                 </p>
-                {(() => {
-                  const active = format === 'Any Format';
+                <div className="space-y-2">
+                  {liveFormats.map((fmt) => {
+                    const active = format === fmt;
+                    return (
+                      <button
+                        key={fmt}
+                        type="button"
+                        onClick={() => {
+                          setFormat(fmt);
+                          setSelectedTheatreIds([]);
+                          setValidationError('');
+                        }}
+                        className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3.5 text-left text-[15px] font-medium transition ${
+                          active
+                            ? 'border-[#E5A93B] bg-[#E5A93B]/12 text-white'
+                            : 'border-white/[0.08] bg-[#13151B] text-[#D8D6D0] hover:border-white/20 hover:bg-[#191C24]'
+                        }`}
+                      >
+                        <span>{fmt}</span>
+                        {active && <Check className="h-4.5 w-4.5 text-[#E5A93B]" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div>
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9B9CA4]">
+                {liveFormats.length > 0
+                  ? 'Watch for another format (not open yet)'
+                  : `Target format to alert for (${language})`}
+              </p>
+              <div className="space-y-2">
+                {extraTargetFormats.map((fmt) => {
+                  const active = format === fmt;
                   return (
                     <button
+                      key={fmt}
                       type="button"
                       onClick={() => {
-                        setFormat('Any Format');
+                        setFormat(fmt);
                         setSelectedTheatreIds([]);
                         setValidationError('');
                       }}
-                      className={`flex w-full items-center justify-between rounded-2xl border px-4 py-4 text-left transition ${
+                      className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3.5 text-left text-[15px] font-medium transition ${
                         active
                           ? 'border-[#E5A93B] bg-[#E5A93B]/12 text-white'
                           : 'border-white/[0.08] bg-[#13151B] text-[#D8D6D0] hover:border-white/20 hover:bg-[#191C24]'
                       }`}
                     >
-                      <div>
-                        <p className="text-[15px] font-medium">Any Format</p>
-                        <p className="mt-0.5 text-[12px] text-[#8B8C94]">
-                          Triggers on the first open format for this language
-                        </p>
-                      </div>
-                      {active && <Check className="h-4.5 w-4.5 shrink-0 text-[#E5A93B]" />}
+                      <span>{fmt}</span>
+                      {active && <Check className="h-4.5 w-4.5 text-[#E5A93B]" />}
                     </button>
                   );
-                })()}
-              </>
-            ) : (
-              availableFormats.map((fmt) => {
-                const active = format === fmt;
-                return (
-                  <button
-                    key={fmt}
-                    type="button"
-                    onClick={() => {
-                      setFormat(fmt);
-                      setSelectedTheatreIds([]);
-                      setValidationError('');
-                    }}
-                    className={`flex w-full items-center justify-between rounded-2xl border px-4 py-4 text-left text-[15px] font-medium transition ${
-                      active
-                        ? 'border-[#E5A93B] bg-[#E5A93B]/12 text-white'
-                        : 'border-white/[0.08] bg-[#13151B] text-[#D8D6D0] hover:border-white/20 hover:bg-[#191C24]'
-                    }`}
-                  >
-                    <span>{fmt}</span>
-                    {active && <Check className="h-4.5 w-4.5 text-[#E5A93B]" />}
-                  </button>
-                );
-              })
-            )}
+                })}
+              </div>
+            </div>
           </div>
         )}
 
@@ -351,11 +436,13 @@ export function AlertFlowScreen({
           </div>
         )}
 
-        {/* Step 4: Theatre Selection — strict vertical stack, name left, checkbox right */}
+        {/* Step 4: Full Hyderabad Theatre List + Heart Like Sorting */}
         {step === 4 && (
           <div>
             <div className="mb-3 flex items-center justify-between text-[13px]">
-              <span className="text-[#9B9CA4]">Select 1 to 5 theatres</span>
+              <span className="text-[#9B9CA4]">
+                {orderedTheatres.length} theatres · Select 1 to 5
+              </span>
               <span
                 className={`font-semibold tabular-nums ${
                   selectedTheatreIds.length === MAX_THEATRES
@@ -369,37 +456,93 @@ export function AlertFlowScreen({
               </span>
             </div>
 
+            {/* Quick filter */}
+            <div className="relative mb-3">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7D7F87]" />
+              <input
+                type="text"
+                value={theatreQuery}
+                onChange={(e) => setTheatreQuery(e.target.value)}
+                placeholder="Search Hyderabad theatres..."
+                className="w-full rounded-xl border border-white/[0.08] bg-[#13151B] py-2.5 pl-10 pr-3.5 text-[14px] text-white placeholder:text-[#6E7079] focus:border-[#E5A93B]/60 focus:outline-none"
+              />
+            </div>
+
             <div className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#13151B]">
-              {movieTheatres.map((theatre) => {
+              {orderedTheatres.map((theatre) => {
                 const checked = selectedTheatreIds.includes(theatre.id);
+                const liked = likedSet.has(theatre.id);
+                const screening = screeningTheatreIds.has(theatre.id);
                 const maxReached = !checked && selectedTheatreIds.length >= MAX_THEATRES;
                 return (
-                  <label
+                  <div
                     key={theatre.id}
-                    className={`flex items-center justify-between gap-4 px-4 py-3.5 transition ${
-                      maxReached
-                        ? 'cursor-not-allowed opacity-50'
-                        : 'cursor-pointer hover:bg-[#191C24]'
-                    } ${checked ? 'bg-[#E5A93B]/[0.07]' : ''}`}
+                    className={`flex items-center justify-between gap-3 px-3.5 py-3 transition ${
+                      checked
+                        ? 'bg-[#E5A93B]/[0.08]'
+                        : liked && screening
+                        ? 'bg-[#E5A93B]/[0.03]'
+                        : 'hover:bg-[#191C24]'
+                    }`}
                   >
-                    <span
-                      className={`min-w-0 flex-1 text-[14px] leading-snug ${
-                        checked ? 'font-medium text-white' : 'text-[#D8D6D0]'
+                    <button
+                      type="button"
+                      onClick={() => toggleLikeTheatre(theatre.id)}
+                      aria-label={liked ? `Unlike ${theatre.name}` : `Like ${theatre.name}`}
+                      className="shrink-0 rounded-full p-1.5 transition hover:bg-white/10"
+                    >
+                      <Heart
+                        className={`h-4 w-4 transition ${
+                          liked
+                            ? 'fill-[#E5A93B] text-[#E5A93B]'
+                            : 'text-[#6E7079] hover:text-[#D8D6D0]'
+                        }`}
+                      />
+                    </button>
+
+                    <label
+                      className={`flex min-w-0 flex-1 items-center justify-between gap-3 ${
+                        maxReached ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
                       }`}
                     >
-                      {theatre.name}
-                    </span>
-                    <input
-                      type="checkbox"
-                      className="cinema-checkbox"
-                      checked={checked}
-                      disabled={maxReached}
-                      onChange={() => toggleTheatre(theatre.id)}
-                      aria-label={theatre.name}
-                    />
-                  </label>
+                      <div className="min-w-0 flex-1">
+                        <p
+                          className={`truncate text-[14px] leading-snug ${
+                            checked ? 'font-medium text-white' : 'text-[#D8D6D0]'
+                          }`}
+                        >
+                          {theatre.name}
+                        </p>
+                        {(screening || liked) && (
+                          <p className="mt-0.5 flex items-center gap-1.5 text-[11px]">
+                            {liked && (
+                              <span className="font-medium text-[#E5A93B]">Liked</span>
+                            )}
+                            {liked && screening && <span className="text-white/25">·</span>}
+                            {screening && (
+                              <span className="text-[#34D399]">Screening</span>
+                            )}
+                          </p>
+                        )}
+                      </div>
+                      <input
+                        type="checkbox"
+                        className="cinema-checkbox"
+                        checked={checked}
+                        disabled={maxReached}
+                        onChange={() => toggleTheatre(theatre.id)}
+                        aria-label={theatre.name}
+                      />
+                    </label>
+                  </div>
                 );
               })}
+
+              {orderedTheatres.length === 0 && (
+                <p className="px-4 py-6 text-center text-[13px] text-[#8B8C94]">
+                  No theatres match "{theatreQuery}".
+                </p>
+              )}
             </div>
           </div>
         )}

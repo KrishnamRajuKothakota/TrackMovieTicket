@@ -2,6 +2,22 @@ import type { AlertRule, AppSettings } from '../types';
 
 const ALERTS_KEY = 'cinema_hyd_alerts_v1';
 const SETTINGS_KEY = 'cinema_hyd_settings_v1';
+const LIKED_THEATRES_KEY = 'cinema_hyd_liked_theatres_v1';
+
+export function loadLikedTheatres(): string[] {
+  try {
+    const raw = localStorage.getItem(LIKED_THEATRES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveLikedTheatres(ids: string[]): void {
+  localStorage.setItem(LIKED_THEATRES_KEY, JSON.stringify(ids));
+}
 
 export const DEFAULT_SETTINGS: AppSettings = {
   notifications: {

@@ -27,6 +27,73 @@ _last_req_ts = 0.0
 
 DISTRICT_HYD_NOW_SHOWING_URL = "https://www.district.in/movies/hyderabad-movie-tickets"
 DISTRICT_HYD_UPCOMING_URL = "https://www.district.in/movies/upcoming-movies-in-hyderabad"
+DISTRICT_HYD_CINEMAS_URL = "https://www.district.in/movies/cinemas-in-hyderabad"
+
+PREMIUM_FORMAT_PATTERNS: list[tuple[str, str]] = [
+    (r"\bhdr\s*by\s*barco\b", "HDR by Barco"),
+    (r"\bbarco\b", "Barco"),
+    (r"\bhdr\b", "HDR"),
+    (r"\bdolby\s*cinema\b", "Dolby Cinema 2D"),
+    (r"\bpcx\b", "PCX"),
+    (r"\bpxl\b", "PXL"),
+    (r"\bimax\b", "IMAX"),
+    (r"\b4dx\b", "4DX"),
+    (r"\bepiq\b", "EPIQ"),
+    (r"\bice\b", "ICE"),
+    (r"\bluxe\b", "LUXE"),
+    (r"\bdolby\s*atmos\b", "Dolby Atmos"),
+    (r"\b4k\s*laser\b", "4K Laser"),
+]
+
+
+def _extract_screen_tags(text: str) -> list[str]:
+    """Detect real premium format labels embedded in session audi or cinema names."""
+    low = (text or "").lower()
+    found: list[str] = []
+    for pattern, label in PREMIUM_FORMAT_PATTERNS:
+        if re.search(pattern, low) and label not in found:
+            found.append(label)
+    return found
+
+
+def parse_district_cinemas(next_data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Extract all Hyderabad cinemas from District's cinemas-in-hyderabad page."""
+    rails = (
+        next_data.get("props", {})
+        .get("pageProps", {})
+        .get("data", {})
+        .get("serverState", {})
+        .get("EDSResponse", {})
+        .get("rails", [])
+    )
+    cinemas: dict[str, dict[str, Any]] = {}
+    for rail in rails:
+        for item in rail.get("items") or []:
+            cd = (item.get("ItemDetails") or {}).get("CinemaData")
+            if not isinstance(cd, dict):
+                continue
+            name = str(cd.get("cinema_name") or cd.get("name") or "").strip()
+            if not name:
+                continue
+            tid = _slugify(name)
+            attrs = [str(a).strip() for a in (cd.get("attributes") or []) if str(a).strip()]
+            screen_tags = _extract_screen_tags(name + " " + " ".join(attrs))
+            # Extract clean area snippet from cinema_name or address
+            area = "Hyderabad"
+            parts = [p.strip() for p in name.split(",")]
+            if len(parts) >= 2:
+                area = parts[-2] if parts[-1].lower() == "hyderabad" and len(parts) >= 3 else parts[-1]
+            cur = cinemas.get(tid)
+            if cur:
+                cur["formats"] = sorted(set(cur["formats"]) | set(screen_tags))
+            else:
+                cinemas[tid] = {
+                    "id": tid,
+                    "name": name,
+                    "area": area,
+                    "formats": sorted(screen_tags),
+                }
+    return sorted(cinemas.values(), key=lambda x: x["name"])
 
 ACCENTS = ["#3C8D5B", "#C98B2B", "#B84747", "#D49B35", "#3B7EA1", "#6E60A8", "#4F8A6B", "#B55D3C", "#2E8A87"]
 
@@ -330,31 +397,40 @@ def parse_district_movie_sessions(
                     continue
                 lang = str(s.get("lang") or meta.get("movieLanguage") or "").strip()
                 fmt = str(s.get("scrnFmt") or "").strip()
+                audi = str(s.get("audi") or "").strip()
                 s_date = str(s.get("showDate") or "").strip()[:10]
                 if s_date:
                     dates_set.add(s_date)
-                if lang and fmt:
-                    formats_by_lang.setdefault(lang, set()).add(fmt)
-                    theatres_by_lf.setdefault(f"{lang}|{fmt}", set()).add(tid)
-                if fmt:
-                    t_rec["formats"].add(fmt)
+
+                # Combine scrnFmt with real premium formats embedded in audi (e.g. PXL, 4DX, PCX, HDR)
+                session_formats = [fmt] if fmt else []
+                for extra_tag in _extract_screen_tags(audi):
+                    if extra_tag not in session_formats:
+                        session_formats.append(extra_tag)
+
+                for sf in session_formats:
+                    if lang:
+                        formats_by_lang.setdefault(lang, set()).add(sf)
+                        theatres_by_lf.setdefault(f"{lang}|{sf}", set()).add(tid)
+                    t_rec["formats"].add(sf)
 
                 is_open = (
                     not bool(s.get("disableClick"))
                     and int(s.get("avail", 1) or 0) > 0
                 )
-                snapshots.append(
-                    ShowtimeSnapshot(
-                        movie_id=movie_id,
-                        movie_title=movie_title,
-                        language=lang,
-                        format=fmt,
-                        date=s_date,
-                        theatre_id=tid,
-                        theatre_name=t_name,
-                        status="open" if is_open else "unavailable",
+                for sf in (session_formats or [fmt]):
+                    snapshots.append(
+                        ShowtimeSnapshot(
+                            movie_id=movie_id,
+                            movie_title=movie_title,
+                            language=lang,
+                            format=sf,
+                            date=s_date,
+                            theatre_id=tid,
+                            theatre_name=t_name,
+                            status="open" if is_open else "unavailable",
+                        )
                     )
-                )
 
     theatres = [
         {"id": t["id"], "name": t["name"], "area": t["area"], "formats": sorted(t["formats"])}
@@ -387,6 +463,12 @@ def fetch_district_hyderabad_catalog(
         )
 
     all_theatres_map: dict[str, dict[str, Any]] = {}
+
+    # Fetch FULL Hyderabad cinemas directory (70+ live District venues)
+    cinemas_data, c_status = _polite_get_next_data(DISTRICT_HYD_CINEMAS_URL)
+    if c_status == "ok" and cinemas_data:
+        for t in parse_district_cinemas(cinemas_data):
+            all_theatres_map[t["id"]] = t
 
     # Politely enrich top Now Showing movies with live showDates & Hyderabad cinemas
     for movie in now_movies[: max(0, enrich_top_n)]:

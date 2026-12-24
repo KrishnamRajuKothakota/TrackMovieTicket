@@ -80,6 +80,19 @@ def main() -> int:
         now_count = sum(1 for m in movies if m["status"] == "now_showing")
         up_count = sum(1 for m in movies if m["status"] == "upcoming")
 
+        # Never drop existing upcoming movies if District's upcoming page transiently returned 0
+        if up_count == 0 and MOVIES_PATH.exists():
+            try:
+                prev_doc = json.loads(MOVIES_PATH.read_text(encoding="utf-8"))
+                prev_up = [m for m in prev_doc.get("movies", []) if m.get("status") == "upcoming"]
+                if prev_up:
+                    existing_ids = {m["id"] for m in movies}
+                    kept = [m for m in prev_up if m["id"] not in existing_ids]
+                    movies.extend(kept)
+                    up_count = len(kept)
+            except Exception:
+                pass
+
         if live_theatres:
             merged_theatres = _merge_theatres(existing_theatres, live_theatres)
             THEATRES_PATH.write_text(
