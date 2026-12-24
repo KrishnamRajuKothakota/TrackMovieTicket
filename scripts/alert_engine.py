@@ -15,40 +15,55 @@ separate notification message per theatre.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
 NON_OPEN_STATES = {"unavailable", "hidden", "coming_soon", "unknown", ""}
 
-SPECIAL_SCREEN_TOKENS = (
-    "hdr by barco",
-    "barco",
-    "hdr",
-    "pcx",
-    "pxl",
-    "imax",
-    "4dx",
-    "epiq",
-    "ice",
-    "dolby cinema",
-    "dolby vision",
-    "dolby atmos",
-    "luxe",
-    "vip",
-    "insignia",
-    "mx4d",
-    "screenx",
-    "ms infinity vision",
-    "gold class",
-    "4k laser",
+# Exact case-sensitive screen label required (ignores "Dolby Cinema", "dolby cinema",
+# "Laser Dolby", "Dolby Digital", "Dolby Atmos", etc.)
+CASE_SENSITIVE_SPECIAL_TOKENS = (
+    "DOLBY CINEMA",
+)
+
+# Case-insensitive special screen patterns using word boundaries where helpful.
+# Intentionally excludes generic "barco" / "dolby" / "laser" / "hdr" so labels
+# like "Barco Flagship", "Laser Dolby", "Dolby Digital", and "2K Barco" are ignored.
+CASE_INSENSITIVE_SPECIAL_PATTERNS = (
+    re.compile(r"\bhdr\s+by\s+barco\b", re.IGNORECASE),
+    re.compile(r"\bpcx\b", re.IGNORECASE),
+    re.compile(r"\bpxl\b", re.IGNORECASE),
+    re.compile(r"\bimax\b", re.IGNORECASE),
+    re.compile(r"\b4dx\b", re.IGNORECASE),
+    re.compile(r"\bepiq\b", re.IGNORECASE),
+    re.compile(r"\bice\b", re.IGNORECASE),
+    re.compile(r"\bluxe\b", re.IGNORECASE),
+    re.compile(r"\bvip\b", re.IGNORECASE),
+    re.compile(r"\binsignia\b", re.IGNORECASE),
+    re.compile(r"\bmx4d\b", re.IGNORECASE),
+    re.compile(r"\bscreenx\b", re.IGNORECASE),
+    re.compile(r"\bms\s+infinity\s+vision\b", re.IGNORECASE),
+    re.compile(r"\bgold\s+class\b", re.IGNORECASE),
 )
 
 
 def is_special_screen(format_label: str, audi: str = "") -> bool:
-    """Return True if the format or auditorium label represents a special/premium screen."""
-    combined = f" {_norm(format_label)} {_norm(audi)} "
-    return any(token in combined for token in SPECIAL_SCREEN_TOKENS)
+    """Return True if format or auditorium matches strict special-screen rules.
+
+    - "HDR by BARCO": case-insensitive literal match (ignores Barco Flagship, etc.)
+    - "DOLBY CINEMA": case-sensitive uppercase literal match (also matches
+      "DOLBY CINEMA 3D", "DOLBY CINEMAS", etc.; ignores "Dolby Cinema" / "Laser Dolby")
+    - Other distinct premium screens: PCX, PXL, IMAX, 4DX, EPIQ, ICE, LUXE, VIP,
+      Insignia, MX4D, ScreenX, MS Infinity Vision, Gold Class.
+    """
+    raw = " ".join(f"{format_label or ''} {audi or ''}".replace("-", " ").split())
+    if not raw:
+        return False
+    if any(token in raw for token in CASE_SENSITIVE_SPECIAL_TOKENS):
+        return True
+    return any(pattern.search(raw) for pattern in CASE_INSENSITIVE_SPECIAL_PATTERNS)
 
 
 @dataclass(frozen=True)

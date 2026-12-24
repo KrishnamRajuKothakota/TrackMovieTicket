@@ -29,36 +29,35 @@ DISTRICT_HYD_NOW_SHOWING_URL = "https://www.district.in/movies/hyderabad-movie-t
 DISTRICT_HYD_UPCOMING_URL = "https://www.district.in/movies/upcoming-movies-in-hyderabad"
 DISTRICT_HYD_CINEMAS_URL = "https://www.district.in/movies/cinemas-in-hyderabad"
 
-PREMIUM_FORMAT_PATTERNS: list[tuple[str, str]] = [
-    (r"\bhdr\s*by\s*barco\b", "HDR by Barco"),
-    (r"\bbarco\b", "Barco"),
-    (r"\bhdr\b", "HDR"),
-    (r"\bdolby\s*cinema\b", "Dolby Cinema 2D"),
-    (r"\bdolby\s*vision\b", "Dolby Vision"),
-    (r"\bpcx\b", "PCX"),
-    (r"\bpxl\b", "PXL"),
-    (r"\bimax\b", "IMAX"),
-    (r"\b4dx\b", "4DX"),
-    (r"\bmx4d\b", "MX4D"),
-    (r"\bscreenx\b", "ScreenX"),
-    (r"\bepiq\b", "EPIQ"),
-    (r"\bice\b", "ICE"),
-    (r"\bluxe\b", "LUXE"),
-    (r"\bvip\b", "VIP"),
-    (r"\binsignia\b", "Insignia"),
-    (r"\bgold\s*class\b", "Gold Class"),
-    (r"\bms\s*infinity\s*vision\b", "MS Infinity Vision"),
-    (r"\bdolby\s*atmos\b", "Dolby Atmos"),
-    (r"\b4k\s*laser\b", "4K Laser"),
+PREMIUM_FORMAT_PATTERNS: list[tuple[str, str, int]] = [
+    (r"\bhdr\s+by\s+barco\b", "HDR by BARCO", re.IGNORECASE),
+    (r"DOLBY\s+CINEMA", "DOLBY CINEMA", 0),  # strict case-sensitive uppercase
+    (r"\bpcx\b", "PCX", re.IGNORECASE),
+    (r"\bpxl\b", "PXL", re.IGNORECASE),
+    (r"\bimax\b", "IMAX", re.IGNORECASE),
+    (r"\b4dx\b", "4DX", re.IGNORECASE),
+    (r"\bmx4d\b", "MX4D", re.IGNORECASE),
+    (r"\bscreenx\b", "ScreenX", re.IGNORECASE),
+    (r"\bepiq\b", "EPIQ", re.IGNORECASE),
+    (r"\bice\b", "ICE", re.IGNORECASE),
+    (r"\bluxe\b", "LUXE", re.IGNORECASE),
+    (r"\bvip\b", "VIP", re.IGNORECASE),
+    (r"\binsignia\b", "Insignia", re.IGNORECASE),
+    (r"\bgold\s+class\b", "Gold Class", re.IGNORECASE),
+    (r"\bms\s+infinity\s+vision\b", "MS Infinity Vision", re.IGNORECASE),
 ]
 
 
 def _extract_screen_tags(text: str) -> list[str]:
-    """Detect real premium format labels embedded in session audi or cinema names."""
-    low = (text or "").lower()
+    """Detect real special screen format labels embedded in session audi or cinema names.
+
+    Matches "HDR by BARCO" case-insensitively and "DOLBY CINEMA" case-sensitively.
+    Ignores generic "Barco Flagship", "Laser Dolby", "Dolby Digital", etc.
+    """
+    normalized = " ".join((text or "").replace("-", " ").split())
     found: list[str] = []
-    for pattern, label in PREMIUM_FORMAT_PATTERNS:
-        if re.search(pattern, low) and label not in found:
+    for pattern, label, flags in PREMIUM_FORMAT_PATTERNS:
+        if re.search(pattern, normalized, flags) and label not in found:
             found.append(label)
     return found
 

@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import unittest
 
-from alert_engine import ShowtimeSnapshot, evaluate_alerts, format_alert_message
+from alert_engine import (
+    ShowtimeSnapshot,
+    evaluate_alerts,
+    format_alert_message,
+    is_special_screen,
+)
 from bms_local import extract_json_ld_movies, extract_json_ld_showtimes
 from district_scraper import _extract_screen_tags
 from providers import normalize_apify_bms_records
@@ -254,12 +259,37 @@ class TestAlertEngine(unittest.TestCase):
     def test_district_screen_tag_extraction(self):
         self.assertIn("PXL", _extract_screen_tags("PXL AUDI 6"))
         self.assertIn("4DX", _extract_screen_tags("AUDI 05 4DX"))
-        self.assertIn("HDR by Barco", _extract_screen_tags("SCREEN 1 HDR by Barco"))
-        self.assertIn("Dolby Cinema 2D", _extract_screen_tags("Dolby Cinema Screen"))
+        self.assertIn("HDR by BARCO", _extract_screen_tags("SCREEN 1 hdr by barco"))
+        self.assertIn("DOLBY CINEMA", _extract_screen_tags("DOLBY CINEMA 3D"))
+        self.assertNotIn("DOLBY CINEMA", _extract_screen_tags("Dolby Cinema"))
+        self.assertNotIn("HDR by BARCO", _extract_screen_tags("Barco Flagship 4K"))
+        self.assertEqual(_extract_screen_tags("Laser Dolby Digital"), [])
         self.assertIn("PCX", _extract_screen_tags("PCX Giant Screen"))
         self.assertIn("IMAX", _extract_screen_tags("IMAX Laser"))
         self.assertIn("LUXE", _extract_screen_tags("LUXE Screen 2"))
         self.assertIn("VIP", _extract_screen_tags("VIP AUDI 1"))
+
+    def test_strict_hdr_by_barco_and_dolby_cinema_rules(self):
+        # Must match HDR by BARCO case-insensitively
+        self.assertTrue(is_special_screen("2D", "SCREEN 1 HDR by BARCO"))
+        self.assertTrue(is_special_screen("2D", "hdr by barco"))
+        self.assertTrue(is_special_screen("Hdr By Barco", "SCREEN 3"))
+
+        # Must match DOLBY CINEMA strictly case-sensitively (including 3D / plural)
+        self.assertTrue(is_special_screen("DOLBY CINEMA", "AUDI 1"))
+        self.assertTrue(is_special_screen("DOLBY CINEMA 3D", "AUDI 1"))
+        self.assertTrue(is_special_screen("2D", "DOLBY CINEMAS"))
+        self.assertFalse(is_special_screen("Dolby Cinema", "AUDI 1"))
+        self.assertFalse(is_special_screen("dolby cinema", "AUDI 1"))
+
+        # Must IGNORE generic Barco / Dolby / Laser labels
+        self.assertFalse(is_special_screen("2D", "Barco Flagship"))
+        self.assertFalse(is_special_screen("2D", "2K Barco Digital Projection"))
+        self.assertFalse(is_special_screen("2D", "Laser Dolby"))
+        self.assertFalse(is_special_screen("2D", "Dolby Digital"))
+        self.assertFalse(is_special_screen("2D", "Dolby Atmos"))
+        self.assertFalse(is_special_screen("2D", "4K Laser"))
+        self.assertFalse(is_special_screen("2D", "Service Choice Audi 2"))  # must not match 'ice'
 
     def test_special_screens_only_ignores_normal_screens(self):
         alert = _make_alert()

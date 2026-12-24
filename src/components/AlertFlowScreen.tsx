@@ -607,7 +607,7 @@ export function AlertFlowScreen({
                   Special screens only
                 </p>
                 <p className="mt-1 text-[12px] leading-relaxed text-[#8B8C94]">
-                  Notify only for HDR by Barco, HDR, PCX, Dolby Cinema, PXL, LUXE, VIP, IMAX, 4DX, EPIQ, or ICE. Normal screens are ignored.
+                  Notify only for HDR by BARCO (case-insensitive), DOLBY CINEMA (exact uppercase), PCX, PXL, LUXE, VIP, IMAX, 4DX, EPIQ, or ICE. Ignores Barco Flagship, Laser Dolby, Dolby Digital, and normal screens.
                 </p>
               </div>
               <button
