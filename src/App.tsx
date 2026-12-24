@@ -157,6 +157,8 @@ export default function App() {
       status: 'monitoring',
       createdAt: new Date().toISOString(),
       triggeredAt: null,
+      districtUrl: selectedMovie.districtUrl,
+      bmsUrl: selectedMovie.bmsUrl,
     };
 
     const next = [newAlert, ...alerts];

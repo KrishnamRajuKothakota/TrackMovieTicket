@@ -1,139 +1,624 @@
 {
   "city": "Hyderabad",
-  "updatedAt": "2026-12-24T15:00:00+05:30",
-  "source": "curated_osm_hyderabad",
+  "updatedAt": "2026-12-24T16:38:05.111648+05:30",
+  "source": "live_district",
   "theatres": [
-    {
-      "id": "amb-gachibowli",
-      "name": "AMB Cinemas: Gachibowli",
-      "area": "Gachibowli",
-      "formats": ["2D", "3D", "Laser", "Dolby Atmos"]
-    },
-    {
-      "id": "prasads-multiplex",
-      "name": "Prasads Multiplex: Hyderabad",
-      "area": "Khairatabad",
-      "formats": ["2D", "3D", "PCX Screen", "Dolby Atmos"]
-    },
     {
       "id": "aaa-ameerpet",
       "name": "AAA Cinemas: Ameerpet",
       "area": "Ameerpet",
-      "formats": ["2D", "3D", "LED Screen", "Dolby Atmos"]
+      "formats": [
+        "2D",
+        "3D",
+        "LED Screen",
+        "Dolby Atmos"
+      ]
     },
     {
-      "id": "pvr-nexus-kukatpally",
-      "name": "PVR: Nexus Mall, Kukatpally",
-      "area": "Kukatpally",
-      "formats": ["2D", "3D", "4DX", "IMAX 2D", "IMAX 3D"]
-    },
-    {
-      "id": "pvr-inorbit-cyberabad",
-      "name": "PVR: Inorbit, Cyberabad",
-      "area": "HITEC City",
-      "formats": ["2D", "3D", "4DX", "Dolby Atmos"]
-    },
-    {
-      "id": "pvr-preston-gachibowli",
-      "name": "PVR: Preston, Gachibowli",
+      "id": "amb-gachibowli",
+      "name": "AMB Cinemas: Gachibowli",
       "area": "Gachibowli",
-      "formats": ["2D", "3D", "Dolby Atmos"]
-    },
-    {
-      "id": "pvr-panjagutta",
-      "name": "PVR: Next Galleria, Panjagutta",
-      "area": "Panjagutta",
-      "formats": ["2D", "3D", "4DX"]
-    },
-    {
-      "id": "inox-gvk-one",
-      "name": "INOX: GVK One, Banjara Hills",
-      "area": "Banjara Hills",
-      "formats": ["2D", "3D", "Insignia"]
-    },
-    {
-      "id": "inox-gsm-mall",
-      "name": "INOX: GSM Mall, Hyderabad",
-      "area": "Madeenaguda",
-      "formats": ["2D", "3D", "Dolby Atmos"]
-    },
-    {
-      "id": "cinepolis-lulu",
-      "name": "Cinepolis: Lulu Mall, Hyderabad",
-      "area": "Kukatpally",
-      "formats": ["2D", "3D", "Dolby Atmos"]
-    },
-    {
-      "id": "cinepolis-dsl-virtue",
-      "name": "Cinepolis: DSL Virtue Mall, Uppal",
-      "area": "Uppal",
-      "formats": ["2D", "3D", "Dolby Atmos"]
-    },
-    {
-      "id": "sandhya-70mm",
-      "name": "Sandhya 70MM: RTC X Roads",
-      "area": "RTC X Roads",
-      "formats": ["2D", "3D", "Dolby Atmos"]
-    },
-    {
-      "id": "sudarshan-35mm",
-      "name": "Sudarshan 35MM: RTC X Roads",
-      "area": "RTC X Roads",
-      "formats": ["2D", "3D", "Dolby Atmos"]
-    },
-    {
-      "id": "devi-70mm",
-      "name": "Devi 70MM: RTC X Roads",
-      "area": "RTC X Roads",
-      "formats": ["2D", "Dolby Atmos"]
-    },
-    {
-      "id": "asian-mukta-a2-attapur",
-      "name": "Asian Mukta A2: Attapur",
-      "area": "Attapur",
-      "formats": ["2D", "3D", "Dolby Atmos"]
-    },
-    {
-      "id": "miraj-geeta-chandanagar",
-      "name": "Miraj Cinemas: Geeta, Chandanagar",
-      "area": "Chandanagar",
-      "formats": ["2D", "3D"]
-    },
-    {
-      "id": "shiva-parvathi-kphb",
-      "name": "Shiva Parvathi: Kukatpally",
-      "area": "Kukatpally",
-      "formats": ["2D", "Dolby Atmos"]
-    },
-    {
-      "id": "svc-tirumala",
-      "name": "SVC Tirumala: Secunderabad",
-      "area": "Secunderabad",
-      "formats": ["2D", "3D"]
+      "formats": [
+        "2D",
+        "3D",
+        "Laser",
+        "Dolby Atmos"
+      ]
     },
     {
       "id": "mythri-sarath-city",
       "name": "Allu Cinemas: Kokapet",
       "area": "Kokapet",
-      "formats": ["2D", "3D", "Dolby Cinema", "Dolby Atmos"]
+      "formats": [
+        "2D",
+        "3D",
+        "Dolby Cinema",
+        "Dolby Atmos"
+      ]
     },
     {
       "id": "aparna-nallagandla",
       "name": "Aparna Cinemas: Nallagandla",
       "area": "Nallagandla",
-      "formats": ["2D", "3D", "Dolby Atmos"]
-    },
-    {
-      "id": "pvr-lakeshore",
-      "name": "PVR: Lakeshore, Y Junction",
-      "area": "Kukatpally",
-      "formats": ["2D", "3D", "4DX", "PXL", "Dolby Atmos"]
+      "formats": [
+        "2D",
+        "3D",
+        "Dolby Atmos"
+      ]
     },
     {
       "id": "asian-m-cube-attapur",
       "name": "Asian M Cube Mall: Attapur",
       "area": "Attapur",
-      "formats": ["2D", "3D"]
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "asian-mukta-a2-cinemas-mjr-square-narapally",
+      "name": "Asian Mukta A2 Cinemas, MJR Square, Narapally",
+      "area": "Hyderabad",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "asian-mukta-a2-attapur",
+      "name": "Asian Mukta A2: Attapur",
+      "area": "Attapur",
+      "formats": [
+        "2D",
+        "3D",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "cine-town-indra-nagendra-karmanghat",
+      "name": "Cine town Indra Nagendra, Karmanghat",
+      "area": "Hyderabad",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "cinepolis-ccpl-mall-malkajgiri-hyderabad",
+      "name": "Cinepolis CCPL Mall, Malkajgiri, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "cinepolis-dsl-virtue-mall-uppal-hyderabad",
+      "name": "Cinepolis DSL Virtue Mall, Uppal, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "cinepolis-lulu-mall-formerly-manjeera-hyderabad",
+      "name": "Cinepolis Lulu Mall (Formerly Manjeera), Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "cinepolis-mantra-mall-upparpally-hyderabad",
+      "name": "Cinepolis Mantra Mall, Upparpally, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "cinepolis-sudha-cinemas-rajpal-nagar-hyderabad",
+      "name": "Cinepolis Sudha Cinemas, Rajpal Nagar, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "cinepolis-tnr-north-city-suchitra-hyderabad",
+      "name": "Cinepolis TNR North City, Suchitra, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "cinepolis-dsl-virtue",
+      "name": "Cinepolis: DSL Virtue Mall, Uppal",
+      "area": "Uppal",
+      "formats": [
+        "2D",
+        "3D",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "cinepolis-lulu",
+      "name": "Cinepolis: Lulu Mall, Hyderabad",
+      "area": "Kukatpally",
+      "formats": [
+        "2D",
+        "3D",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "devi-70mm-4k-laser-dolby-atmos-rtc-x-roads-hyderabad",
+      "name": "Devi 70MM 4K Laser & Dolby Atmos, RTC X Roads, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "devi-70mm",
+      "name": "Devi 70MM: RTC X Roads",
+      "area": "RTC X Roads",
+      "formats": [
+        "2D",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "inox-ashoka-one-mall-kukatpally-y-junction-hyderabad",
+      "name": "INOX Ashoka One Mall, Kukatpally Y Junction, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "inox-gsm-mall-madinaguda-hyderabad",
+      "name": "INOX GSM Mall, Madinaguda, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "inox-gvk-one-banjara-hills-hyderabad",
+      "name": "INOX GVK One, Banjara Hills Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "inox-maheshwari-parmeshwari-mall-kachiguda-hyderabad",
+      "name": "INOX Maheshwari Parmeshwari Mall, Kachiguda, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "inox-odeon-4k-laser-dolby-atmos-dts-x-rtc-x-roads",
+      "name": "INOX Odeon 4K LASER, Dolby ATMOS, DTS-X, RTC X Roads",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "inox-prism-mall-gachibowli-hyderabad",
+      "name": "INOX Prism Mall, Gachibowli, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "inox-smr-vinay-metro-mall-hyderabad",
+      "name": "INOX SMR Vinay Metro Mall, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "inox-sattva-necklace-mall-kavadiguda-hyderabad",
+      "name": "INOX Sattva Necklace Mall, Kavadiguda, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "inox-gsm-mall",
+      "name": "INOX: GSM Mall, Hyderabad",
+      "area": "Madeenaguda",
+      "formats": [
+        "2D",
+        "3D",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "inox-gvk-one",
+      "name": "INOX: GVK One, Banjara Hills",
+      "area": "Banjara Hills",
+      "formats": [
+        "2D",
+        "3D",
+        "Insignia"
+      ]
+    },
+    {
+      "id": "metro-theatre-70mm-bahadurpura-hyderabad",
+      "name": "Metro Theatre 70MM, Bahadurpura, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "miraj-cinemas-a2a-central-mall-balanagar",
+      "name": "Miraj Cinemas : A2A Central Mall, Balanagar",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "miraj-cinemas-anand-mall-and-movies-narsingi",
+      "name": "Miraj Cinemas : Anand Mall and Movies ,Narsingi",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "miraj-cinemas-cinetown-miyapur",
+      "name": "Miraj Cinemas : Cinetown, Miyapur",
+      "area": "Hyderabad",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "miraj-cinemas-geeta-chandanagar",
+      "name": "Miraj Cinemas : Geeta, Chandanagar",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "miraj-cinemas-raghavendra-malkajgiri",
+      "name": "Miraj Cinemas : Raghavendra, Malkajgiri",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "miraj-cinemas-shalini-shivani-kothapet",
+      "name": "Miraj Cinemas : Shalini Shivani, Kothapet",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "miraj-geeta-chandanagar",
+      "name": "Miraj Cinemas: Geeta, Chandanagar",
+      "area": "Chandanagar",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "moviemax-amr-ecil-secunderabad-hyderabad",
+      "name": "MovieMax AMR ECIL, Secunderabad, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "movietime-cinemas-sky-mall-erragadda-x-road-hyderabad",
+      "name": "Movietime Cinemas SKY Mall, Erragadda X Road, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "pvr-atrium-mall-gachibowli-hyderabad",
+      "name": "PVR Atrium Mall, Gachibowli, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "pvr-hsr-arc-hyderabad",
+      "name": "PVR HSR ARC, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "pvr-icon-hitech-madhapur-hyderabad",
+      "name": "PVR ICON Hitech, Madhapur, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "pvr-irrum-manzil-khairatabad-hyderabad",
+      "name": "PVR Irrum Manzil, Khairatabad, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "4DX-2D",
+        "MS INFINITY VISION",
+        "MS INFINITY VISION 4DX-3D"
+      ]
+    },
+    {
+      "id": "pvr-lakeshore-mall-y-junction-hyderabad",
+      "name": "PVR Lakeshore Mall, Y Junction, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "pvr-musarambagh-new-malakpet-hyderabad",
+      "name": "PVR Musarambagh, New Malakpet, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "pvr-next-galleria-mall-panjagutta-hyderabad",
+      "name": "PVR Next Galleria Mall, Panjagutta, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad",
+      "name": "PVR Nexus Mall (Formerly Forum Sujana) Kukatpally, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D",
+        "4DX-2D",
+        "MS INFINITY VISION 4DX-3D"
+      ]
+    },
+    {
+      "id": "pvr-panjagutta-central-mall-hyderabad",
+      "name": "PVR Panjagutta, Central Mall, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION"
+      ]
+    },
+    {
+      "id": "pvr-preston-gachibowli-hyderabad",
+      "name": "PVR Preston, Gachibowli, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "pvr-rk-cineplex-rk-complex-hyderabad",
+      "name": "PVR RK Cineplex, RK Complex, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "MS INFINITY VISION 3D"
+      ]
+    },
+    {
+      "id": "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad",
+      "name": "PVR Superplex Inorbit, LUXE PXL 4DX, Cyberabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "4DX-2D",
+        "MS INFINITY VISION 3D",
+        "MS INFINITY VISION 4DX-3D"
+      ]
+    },
+    {
+      "id": "pvr-inorbit-cyberabad",
+      "name": "PVR: Inorbit, Cyberabad",
+      "area": "HITEC City",
+      "formats": [
+        "2D",
+        "3D",
+        "4DX",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "pvr-lakeshore",
+      "name": "PVR: Lakeshore, Y Junction",
+      "area": "Kukatpally",
+      "formats": [
+        "2D",
+        "3D",
+        "4DX",
+        "PXL",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "pvr-panjagutta",
+      "name": "PVR: Next Galleria, Panjagutta",
+      "area": "Panjagutta",
+      "formats": [
+        "2D",
+        "3D",
+        "4DX"
+      ]
+    },
+    {
+      "id": "pvr-nexus-kukatpally",
+      "name": "PVR: Nexus Mall, Kukatpally",
+      "area": "Kukatpally",
+      "formats": [
+        "2D",
+        "3D",
+        "4DX",
+        "IMAX 2D",
+        "IMAX 3D"
+      ]
+    },
+    {
+      "id": "pvr-preston-gachibowli",
+      "name": "PVR: Preston, Gachibowli",
+      "area": "Gachibowli",
+      "formats": [
+        "2D",
+        "3D",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "platinum-movietime-cinemas-gachibowli-sln-terminus-hyderabad",
+      "name": "Platinum Movietime Cinemas, Gachibowli (SLN Terminus), Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "prasads-multiplex",
+      "name": "Prasads Multiplex: Hyderabad",
+      "area": "Khairatabad",
+      "formats": [
+        "2D",
+        "3D",
+        "PCX Screen",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "rajdhani-deluxe-2k-dolby-7-1-dilsukhnagar-hyderabad",
+      "name": "Rajdhani Deluxe 2K Dolby 7.1, Dilsukhnagar, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "roongta-cinemas-novum-nampally",
+      "name": "Roongta Cinemas, Novum, Nampally",
+      "area": "Hyderabad",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "svc-cinemas-yadagiri-70mm-4k-laser-projection-newly-renovated",
+      "name": "SVC Cinemas Yadagiri 70MM, 4K Laser Projection (Newly Renovated)",
+      "area": "Hyderabad",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "svc-tirumala",
+      "name": "SVC Tirumala: Secunderabad",
+      "area": "Secunderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
+    },
+    {
+      "id": "sandhya-70mm",
+      "name": "Sandhya 70MM: RTC X Roads",
+      "area": "RTC X Roads",
+      "formats": [
+        "2D",
+        "3D",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "shiva-parvathi-kphb",
+      "name": "Shiva Parvathi: Kukatpally",
+      "area": "Kukatpally",
+      "formats": [
+        "2D",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "sree-ramana-gold-4k-dolby-7-1-amberpet-hyderabad",
+      "name": "Sree Ramana Gold 4K Dolby 7.1, Amberpet, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D"
+      ]
+    },
+    {
+      "id": "sudarshan-35mm",
+      "name": "Sudarshan 35MM: RTC X Roads",
+      "area": "RTC X Roads",
+      "formats": [
+        "2D",
+        "3D",
+        "Dolby Atmos"
+      ]
+    },
+    {
+      "id": "uk-cineplex-hyderabad",
+      "name": "UK Cineplex, Hyderabad",
+      "area": "Hyderabad",
+      "formats": [
+        "2D",
+        "3D"
+      ]
     }
   ]
 }

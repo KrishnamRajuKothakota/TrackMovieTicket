@@ -52,7 +52,10 @@ export function AlertsDrawer({
             <div className="space-y-3">
               {alerts.map((alert) => {
                 const isOpen = alert.status === 'triggered';
-                const bmsSearch = `https://in.bookmyshow.com/explore/movies-hyderabad`;
+                const bookingLink =
+                  alert.districtUrl ||
+                  alert.bmsUrl ||
+                  `https://www.district.in/movies/hyderabad-movie-tickets`;
                 return (
                   <div
                     key={alert.id}
@@ -105,12 +108,12 @@ export function AlertsDrawer({
 
                     {isOpen && (
                       <a
-                        href={bmsSearch}
+                        href={bookingLink}
                         target="_blank"
                         rel="noreferrer"
                         className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-medium text-[#34D399] hover:underline"
                       >
-                        Book on BookMyShow
+                        Book Tickets
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     )}

@@ -1,270 +1,1546 @@
 {
   "city": "Hyderabad",
-  "updatedAt": "2026-12-24T16:25:00+05:30",
-  "source": "verified_hyderabad",
-  "note": "Verified Hyderabad listings as of 24 Dec 2026. Add APIFY_TOKEN or SERPAPI_API_KEY in GitHub Secrets for automatic real-time formats and ticket-open tracking.",
+  "updatedAt": "2026-12-24T16:38:05.112649+05:30",
+  "source": "live_district",
+  "note": "Real-time Hyderabad movies, per-language formats, and showtimes from District by Zomato.",
   "movies": [
     {
-      "id": "avengers-doomsday",
-      "title": "Avengers: Doomsday",
-      "status": "now_showing",
-      "releaseDate": "2026-12-18",
-      "languages": ["English", "Telugu", "Hindi", "Tamil"],
-      "formats": ["2D", "3D", "Infinity Vision", "4DX 3D", "Dolby Cinema"],
-      "formatsByLanguage": {
-        "English": ["2D", "3D", "Infinity Vision", "4DX 3D", "Dolby Cinema"],
-        "Telugu": ["2D", "3D", "Dolby Cinema"],
-        "Hindi": ["2D", "3D", "4DX 3D"],
-        "Tamil": ["2D", "3D"]
-      },
-      "formatSource": "verified",
-      "posterUrl": null,
-      "accent": "#3C8D5B",
-      "bmsQuery": "Avengers Doomsday Hyderabad",
-      "districtQuery": "Avengers Doomsday Hyderabad",
-      "theatres": [
-        "prasads-multiplex",
-        "mythri-sarath-city",
-        "amb-gachibowli",
-        "pvr-inorbit-cyberabad",
-        "pvr-nexus-kukatpally",
-        "pvr-lakeshore",
-        "aaa-ameerpet",
-        "inox-gvk-one",
-        "cinepolis-lulu",
-        "aparna-nallagandla"
-      ]
-    },
-    {
-      "id": "dune-part-three",
-      "title": "Dune: Part Three",
-      "status": "now_showing",
-      "releaseDate": "2026-12-18",
-      "languages": ["English", "Hindi"],
-      "formats": ["2D", "IMAX 2D", "4DX", "ICE", "PXL"],
-      "formatsByLanguage": {
-        "English": ["2D", "IMAX 2D", "4DX", "ICE", "PXL"],
-        "Hindi": ["2D", "4DX"]
-      },
-      "formatSource": "verified",
-      "posterUrl": null,
-      "accent": "#C98B2B",
-      "bmsQuery": "Dune Part Three Hyderabad",
-      "districtQuery": "Dune Part Three Hyderabad",
-      "theatres": [
-        "prasads-multiplex",
-        "amb-gachibowli",
-        "pvr-inorbit-cyberabad",
-        "pvr-nexus-kukatpally",
-        "pvr-lakeshore",
-        "inox-gvk-one",
-        "cinepolis-lulu",
-        "mythri-sarath-city"
-      ]
-    },
-    {
-      "id": "king-2026",
+      "id": "dist-208857",
       "title": "King",
       "status": "now_showing",
       "releaseDate": "2026-12-24",
-      "languages": ["Hindi", "Telugu", "Tamil"],
-      "formats": ["2D", "Dolby Cinema 2D", "4DX", "EPIQ"],
+      "languages": [
+        "Hindi",
+        "Telugu",
+        "Tamil"
+      ],
+      "formats": [
+        "2D",
+        "4DX-2D"
+      ],
       "formatsByLanguage": {
-        "Hindi": ["2D", "Dolby Cinema 2D", "4DX", "EPIQ"],
-        "Telugu": ["2D", "EPIQ"],
-        "Tamil": ["2D"]
+        "Hindi": [
+          "2D",
+          "4DX-2D"
+        ],
+        "Telugu": [
+          "2D"
+        ]
       },
-      "formatSource": "verified",
-      "posterUrl": null,
-      "accent": "#B84747",
+      "formatSource": "live",
+      "duration": "3h 17m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/king-3-05aeefb0-fb67-11f1-bc55-f95505ccf23e.jpg",
+      "bmsUrl": "https://www.district.in/movies/king-movie-tickets-in-hyderabad-MV208857",
+      "districtUrl": "https://www.district.in/movies/king-movie-tickets-in-hyderabad-MV208857",
       "bmsQuery": "King Hyderabad",
       "districtQuery": "King Hyderabad",
       "theatres": [
-        "amb-gachibowli",
-        "prasads-multiplex",
-        "mythri-sarath-city",
-        "aaa-ameerpet",
-        "pvr-nexus-kukatpally",
-        "pvr-inorbit-cyberabad",
-        "pvr-panjagutta",
-        "inox-gvk-one",
-        "cinepolis-lulu",
-        "aparna-nallagandla",
-        "cinepolis-dsl-virtue"
-      ]
+        "asian-mukta-a2-cinemas-mjr-square-narapally",
+        "cine-town-indra-nagendra-karmanghat",
+        "cinepolis-ccpl-mall-malkajgiri-hyderabad",
+        "cinepolis-dsl-virtue-mall-uppal-hyderabad",
+        "cinepolis-lulu-mall-formerly-manjeera-hyderabad",
+        "cinepolis-mantra-mall-upparpally-hyderabad",
+        "cinepolis-sudha-cinemas-rajpal-nagar-hyderabad",
+        "cinepolis-tnr-north-city-suchitra-hyderabad",
+        "devi-70mm-4k-laser-dolby-atmos-rtc-x-roads-hyderabad",
+        "inox-ashoka-one-mall-kukatpally-y-junction-hyderabad",
+        "inox-gsm-mall-madinaguda-hyderabad",
+        "inox-gvk-one-banjara-hills-hyderabad",
+        "inox-maheshwari-parmeshwari-mall-kachiguda-hyderabad",
+        "inox-odeon-4k-laser-dolby-atmos-dts-x-rtc-x-roads",
+        "inox-prism-mall-gachibowli-hyderabad",
+        "inox-smr-vinay-metro-mall-hyderabad",
+        "inox-sattva-necklace-mall-kavadiguda-hyderabad",
+        "metro-theatre-70mm-bahadurpura-hyderabad",
+        "miraj-cinemas-a2a-central-mall-balanagar",
+        "miraj-cinemas-anand-mall-and-movies-narsingi",
+        "miraj-cinemas-cinetown-miyapur",
+        "miraj-cinemas-geeta-chandanagar",
+        "miraj-cinemas-raghavendra-malkajgiri",
+        "miraj-cinemas-shalini-shivani-kothapet",
+        "moviemax-amr-ecil-secunderabad-hyderabad",
+        "movietime-cinemas-sky-mall-erragadda-x-road-hyderabad",
+        "pvr-atrium-mall-gachibowli-hyderabad",
+        "pvr-hsr-arc-hyderabad",
+        "pvr-icon-hitech-madhapur-hyderabad",
+        "pvr-irrum-manzil-khairatabad-hyderabad",
+        "pvr-lakeshore-mall-y-junction-hyderabad",
+        "pvr-musarambagh-new-malakpet-hyderabad",
+        "pvr-next-galleria-mall-panjagutta-hyderabad",
+        "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad",
+        "pvr-panjagutta-central-mall-hyderabad",
+        "pvr-preston-gachibowli-hyderabad",
+        "pvr-rk-cineplex-rk-complex-hyderabad",
+        "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad",
+        "platinum-movietime-cinemas-gachibowli-sln-terminus-hyderabad",
+        "rajdhani-deluxe-2k-dolby-7-1-dilsukhnagar-hyderabad",
+        "roongta-cinemas-novum-nampally",
+        "svc-cinemas-yadagiri-70mm-4k-laser-projection-newly-renovated",
+        "sree-ramana-gold-4k-dolby-7-1-amberpet-hyderabad",
+        "uk-cineplex-hyderabad"
+      ],
+      "accent": "#3C8D5B",
+      "availableDates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "theatresByLanguageFormat": {
+        "Hindi|2D": [
+          "asian-mukta-a2-cinemas-mjr-square-narapally",
+          "cine-town-indra-nagendra-karmanghat",
+          "cinepolis-ccpl-mall-malkajgiri-hyderabad",
+          "cinepolis-dsl-virtue-mall-uppal-hyderabad",
+          "cinepolis-lulu-mall-formerly-manjeera-hyderabad",
+          "cinepolis-mantra-mall-upparpally-hyderabad",
+          "cinepolis-sudha-cinemas-rajpal-nagar-hyderabad",
+          "cinepolis-tnr-north-city-suchitra-hyderabad",
+          "devi-70mm-4k-laser-dolby-atmos-rtc-x-roads-hyderabad",
+          "inox-ashoka-one-mall-kukatpally-y-junction-hyderabad",
+          "inox-gsm-mall-madinaguda-hyderabad",
+          "inox-gvk-one-banjara-hills-hyderabad",
+          "inox-maheshwari-parmeshwari-mall-kachiguda-hyderabad",
+          "inox-odeon-4k-laser-dolby-atmos-dts-x-rtc-x-roads",
+          "inox-prism-mall-gachibowli-hyderabad",
+          "inox-sattva-necklace-mall-kavadiguda-hyderabad",
+          "inox-smr-vinay-metro-mall-hyderabad",
+          "metro-theatre-70mm-bahadurpura-hyderabad",
+          "miraj-cinemas-a2a-central-mall-balanagar",
+          "miraj-cinemas-anand-mall-and-movies-narsingi",
+          "miraj-cinemas-cinetown-miyapur",
+          "miraj-cinemas-geeta-chandanagar",
+          "miraj-cinemas-raghavendra-malkajgiri",
+          "miraj-cinemas-shalini-shivani-kothapet",
+          "moviemax-amr-ecil-secunderabad-hyderabad",
+          "movietime-cinemas-sky-mall-erragadda-x-road-hyderabad",
+          "platinum-movietime-cinemas-gachibowli-sln-terminus-hyderabad",
+          "pvr-atrium-mall-gachibowli-hyderabad",
+          "pvr-hsr-arc-hyderabad",
+          "pvr-icon-hitech-madhapur-hyderabad",
+          "pvr-irrum-manzil-khairatabad-hyderabad",
+          "pvr-lakeshore-mall-y-junction-hyderabad",
+          "pvr-musarambagh-new-malakpet-hyderabad",
+          "pvr-next-galleria-mall-panjagutta-hyderabad",
+          "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad",
+          "pvr-panjagutta-central-mall-hyderabad",
+          "pvr-preston-gachibowli-hyderabad",
+          "pvr-rk-cineplex-rk-complex-hyderabad",
+          "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad",
+          "rajdhani-deluxe-2k-dolby-7-1-dilsukhnagar-hyderabad",
+          "roongta-cinemas-novum-nampally",
+          "sree-ramana-gold-4k-dolby-7-1-amberpet-hyderabad",
+          "svc-cinemas-yadagiri-70mm-4k-laser-projection-newly-renovated",
+          "uk-cineplex-hyderabad"
+        ],
+        "Hindi|4DX-2D": [
+          "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad",
+          "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad"
+        ]
+      }
     },
     {
-      "id": "dada-2026",
-      "title": "Dada",
+      "id": "dist-176735",
+      "title": "Avengers: Doomsday",
       "status": "now_showing",
-      "releaseDate": "2026-12-24",
-      "languages": ["Telugu"],
-      "formats": ["2D", "Dolby Atmos"],
+      "releaseDate": "2026-12-17",
+      "languages": [
+        "English",
+        "Hindi",
+        "Telugu",
+        "Tamil"
+      ],
+      "formats": [
+        "3D",
+        "MS INFINITY VISION 3D",
+        "2D",
+        "MS INFINITY VISION",
+        "MS INFINITY VISION 4DX-3D"
+      ],
       "formatsByLanguage": {
-        "Telugu": ["2D", "Dolby Atmos"]
+        "English": [
+          "3D",
+          "MS INFINITY VISION 3D",
+          "2D",
+          "MS INFINITY VISION",
+          "MS INFINITY VISION 4DX-3D"
+        ],
+        "Hindi": [
+          "3D",
+          "MS INFINITY VISION 3D"
+        ],
+        "Telugu": [
+          "3D",
+          "MS INFINITY VISION 3D"
+        ]
       },
-      "formatSource": "verified",
-      "posterUrl": null,
-      "accent": "#D49B35",
-      "bmsQuery": "Dada Hyderabad",
-      "districtQuery": "Dada Hyderabad",
+      "formatSource": "live",
+      "duration": "2h 30m",
+      "certificate": "UA13+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/avenger-%20(1)-3e6ab470-d6ae-11f1-9d08-63dbb7fa7e8c.jpg",
+      "bmsUrl": "https://www.district.in/movies/avengers-doomsday-movie-tickets-in-hyderabad-MV176735",
+      "districtUrl": "https://www.district.in/movies/avengers-doomsday-movie-tickets-in-hyderabad-MV176735",
+      "bmsQuery": "Avengers: Doomsday Hyderabad",
+      "districtQuery": "Avengers: Doomsday Hyderabad",
       "theatres": [
-        "amb-gachibowli",
-        "prasads-multiplex",
-        "aaa-ameerpet",
-        "sandhya-70mm",
-        "sudarshan-35mm",
-        "devi-70mm",
-        "shiva-parvathi-kphb",
-        "pvr-nexus-kukatpally",
-        "cinepolis-lulu",
-        "asian-mukta-a2-attapur",
-        "aparna-nallagandla",
-        "svc-tirumala"
-      ]
+        "cinepolis-ccpl-mall-malkajgiri-hyderabad",
+        "cinepolis-dsl-virtue-mall-uppal-hyderabad",
+        "cinepolis-lulu-mall-formerly-manjeera-hyderabad",
+        "cinepolis-mantra-mall-upparpally-hyderabad",
+        "cinepolis-tnr-north-city-suchitra-hyderabad",
+        "inox-ashoka-one-mall-kukatpally-y-junction-hyderabad",
+        "inox-gsm-mall-madinaguda-hyderabad",
+        "inox-gvk-one-banjara-hills-hyderabad",
+        "inox-maheshwari-parmeshwari-mall-kachiguda-hyderabad",
+        "inox-odeon-4k-laser-dolby-atmos-dts-x-rtc-x-roads",
+        "inox-prism-mall-gachibowli-hyderabad",
+        "inox-smr-vinay-metro-mall-hyderabad",
+        "inox-sattva-necklace-mall-kavadiguda-hyderabad",
+        "miraj-cinemas-a2a-central-mall-balanagar",
+        "miraj-cinemas-anand-mall-and-movies-narsingi",
+        "miraj-cinemas-cinetown-miyapur",
+        "miraj-cinemas-geeta-chandanagar",
+        "miraj-cinemas-raghavendra-malkajgiri",
+        "miraj-cinemas-shalini-shivani-kothapet",
+        "moviemax-amr-ecil-secunderabad-hyderabad",
+        "movietime-cinemas-sky-mall-erragadda-x-road-hyderabad",
+        "pvr-atrium-mall-gachibowli-hyderabad",
+        "pvr-hsr-arc-hyderabad",
+        "pvr-icon-hitech-madhapur-hyderabad",
+        "pvr-irrum-manzil-khairatabad-hyderabad",
+        "pvr-lakeshore-mall-y-junction-hyderabad",
+        "pvr-musarambagh-new-malakpet-hyderabad",
+        "pvr-next-galleria-mall-panjagutta-hyderabad",
+        "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad",
+        "pvr-panjagutta-central-mall-hyderabad",
+        "pvr-preston-gachibowli-hyderabad",
+        "pvr-rk-cineplex-rk-complex-hyderabad",
+        "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad",
+        "platinum-movietime-cinemas-gachibowli-sln-terminus-hyderabad",
+        "uk-cineplex-hyderabad"
+      ],
+      "accent": "#C98B2B",
+      "availableDates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "theatresByLanguageFormat": {
+        "English|2D": [
+          "miraj-cinemas-cinetown-miyapur",
+          "miraj-cinemas-geeta-chandanagar",
+          "miraj-cinemas-shalini-shivani-kothapet",
+          "platinum-movietime-cinemas-gachibowli-sln-terminus-hyderabad",
+          "pvr-irrum-manzil-khairatabad-hyderabad",
+          "pvr-rk-cineplex-rk-complex-hyderabad"
+        ],
+        "English|3D": [
+          "cinepolis-ccpl-mall-malkajgiri-hyderabad",
+          "inox-gsm-mall-madinaguda-hyderabad",
+          "inox-gvk-one-banjara-hills-hyderabad",
+          "inox-maheshwari-parmeshwari-mall-kachiguda-hyderabad",
+          "inox-odeon-4k-laser-dolby-atmos-dts-x-rtc-x-roads",
+          "inox-prism-mall-gachibowli-hyderabad",
+          "inox-smr-vinay-metro-mall-hyderabad",
+          "miraj-cinemas-anand-mall-and-movies-narsingi",
+          "miraj-cinemas-raghavendra-malkajgiri",
+          "movietime-cinemas-sky-mall-erragadda-x-road-hyderabad",
+          "platinum-movietime-cinemas-gachibowli-sln-terminus-hyderabad",
+          "pvr-hsr-arc-hyderabad",
+          "pvr-icon-hitech-madhapur-hyderabad",
+          "pvr-musarambagh-new-malakpet-hyderabad",
+          "pvr-next-galleria-mall-panjagutta-hyderabad",
+          "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad",
+          "pvr-preston-gachibowli-hyderabad",
+          "uk-cineplex-hyderabad"
+        ],
+        "English|MS INFINITY VISION": [
+          "pvr-irrum-manzil-khairatabad-hyderabad",
+          "pvr-panjagutta-central-mall-hyderabad"
+        ],
+        "English|MS INFINITY VISION 3D": [
+          "cinepolis-dsl-virtue-mall-uppal-hyderabad",
+          "cinepolis-lulu-mall-formerly-manjeera-hyderabad",
+          "cinepolis-mantra-mall-upparpally-hyderabad",
+          "cinepolis-tnr-north-city-suchitra-hyderabad",
+          "inox-ashoka-one-mall-kukatpally-y-junction-hyderabad",
+          "inox-sattva-necklace-mall-kavadiguda-hyderabad",
+          "miraj-cinemas-a2a-central-mall-balanagar",
+          "miraj-cinemas-geeta-chandanagar",
+          "miraj-cinemas-shalini-shivani-kothapet",
+          "moviemax-amr-ecil-secunderabad-hyderabad",
+          "pvr-atrium-mall-gachibowli-hyderabad",
+          "pvr-lakeshore-mall-y-junction-hyderabad",
+          "pvr-next-galleria-mall-panjagutta-hyderabad",
+          "pvr-rk-cineplex-rk-complex-hyderabad",
+          "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad"
+        ],
+        "English|MS INFINITY VISION 4DX-3D": [
+          "pvr-irrum-manzil-khairatabad-hyderabad",
+          "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad",
+          "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad"
+        ]
+      }
     },
     {
-      "id": "athimanoharam-2026",
+      "id": "dist-207332",
+      "title": "Dune: Part Three",
+      "status": "now_showing",
+      "releaseDate": "2026-12-18",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "formats": [
+        "2D",
+        "4DX-2D"
+      ],
+      "formatsByLanguage": {
+        "English": [
+          "2D",
+          "4DX-2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 30m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/poster-vertical%20(21)-23da5a10-f54f-11f1-86c6-7d86ab8253b4.jpg",
+      "bmsUrl": "https://www.district.in/movies/dune-part-three-movie-tickets-in-hyderabad-MV207332",
+      "districtUrl": "https://www.district.in/movies/dune-part-three-movie-tickets-in-hyderabad-MV207332",
+      "bmsQuery": "Dune: Part Three Hyderabad",
+      "districtQuery": "Dune: Part Three Hyderabad",
+      "theatres": [
+        "asian-mukta-a2-cinemas-mjr-square-narapally",
+        "cinepolis-dsl-virtue-mall-uppal-hyderabad",
+        "cinepolis-mantra-mall-upparpally-hyderabad",
+        "cinepolis-tnr-north-city-suchitra-hyderabad",
+        "inox-gsm-mall-madinaguda-hyderabad",
+        "inox-odeon-4k-laser-dolby-atmos-dts-x-rtc-x-roads",
+        "inox-prism-mall-gachibowli-hyderabad",
+        "inox-sattva-necklace-mall-kavadiguda-hyderabad",
+        "moviemax-amr-ecil-secunderabad-hyderabad",
+        "pvr-atrium-mall-gachibowli-hyderabad",
+        "pvr-hsr-arc-hyderabad",
+        "pvr-irrum-manzil-khairatabad-hyderabad",
+        "pvr-lakeshore-mall-y-junction-hyderabad",
+        "pvr-musarambagh-new-malakpet-hyderabad",
+        "pvr-next-galleria-mall-panjagutta-hyderabad",
+        "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad",
+        "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad",
+        "platinum-movietime-cinemas-gachibowli-sln-terminus-hyderabad"
+      ],
+      "accent": "#B84747",
+      "availableDates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "theatresByLanguageFormat": {
+        "English|2D": [
+          "asian-mukta-a2-cinemas-mjr-square-narapally",
+          "cinepolis-dsl-virtue-mall-uppal-hyderabad",
+          "cinepolis-mantra-mall-upparpally-hyderabad",
+          "cinepolis-tnr-north-city-suchitra-hyderabad",
+          "inox-gsm-mall-madinaguda-hyderabad",
+          "inox-odeon-4k-laser-dolby-atmos-dts-x-rtc-x-roads",
+          "inox-prism-mall-gachibowli-hyderabad",
+          "inox-sattva-necklace-mall-kavadiguda-hyderabad",
+          "moviemax-amr-ecil-secunderabad-hyderabad",
+          "platinum-movietime-cinemas-gachibowli-sln-terminus-hyderabad",
+          "pvr-atrium-mall-gachibowli-hyderabad",
+          "pvr-hsr-arc-hyderabad",
+          "pvr-lakeshore-mall-y-junction-hyderabad",
+          "pvr-musarambagh-new-malakpet-hyderabad",
+          "pvr-next-galleria-mall-panjagutta-hyderabad",
+          "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad",
+          "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad"
+        ],
+        "English|4DX-2D": [
+          "pvr-irrum-manzil-khairatabad-hyderabad",
+          "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad"
+        ]
+      }
+    },
+    {
+      "id": "dist-224797",
+      "title": "Eetha",
+      "status": "now_showing",
+      "releaseDate": "2026-12-04",
+      "languages": [
+        "Hindi"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Hindi": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 52m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/eetha-8a5e70b0-e7e8-11f1-b756-af9d8eac9fe6.jpg",
+      "bmsUrl": "https://www.district.in/movies/eetha-movie-tickets-in-hyderabad-MV224797",
+      "districtUrl": "https://www.district.in/movies/eetha-movie-tickets-in-hyderabad-MV224797",
+      "bmsQuery": "Eetha Hyderabad",
+      "districtQuery": "Eetha Hyderabad",
+      "theatres": [
+        "inox-maheshwari-parmeshwari-mall-kachiguda-hyderabad",
+        "inox-sattva-necklace-mall-kavadiguda-hyderabad",
+        "pvr-icon-hitech-madhapur-hyderabad",
+        "pvr-lakeshore-mall-y-junction-hyderabad",
+        "pvr-musarambagh-new-malakpet-hyderabad",
+        "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad"
+      ],
+      "accent": "#D49B35",
+      "availableDates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "theatresByLanguageFormat": {
+        "Hindi|2D": [
+          "inox-maheshwari-parmeshwari-mall-kachiguda-hyderabad",
+          "inox-sattva-necklace-mall-kavadiguda-hyderabad",
+          "pvr-icon-hitech-madhapur-hyderabad",
+          "pvr-lakeshore-mall-y-junction-hyderabad",
+          "pvr-musarambagh-new-malakpet-hyderabad",
+          "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad"
+        ]
+      }
+    },
+    {
+      "id": "dist-228541",
       "title": "Athimanoharam",
       "status": "now_showing",
       "releaseDate": "2026-12-24",
-      "languages": ["Malayalam", "Telugu"],
-      "formats": ["2D"],
+      "languages": [
+        "Malayalam"
+      ],
+      "formats": [
+        "2D"
+      ],
       "formatsByLanguage": {
-        "Malayalam": ["2D"],
-        "Telugu": ["2D"]
+        "Malayalam": [
+          "2D"
+        ]
       },
-      "formatSource": "verified",
-      "posterUrl": null,
-      "accent": "#3B7EA1",
+      "formatSource": "live",
+      "duration": "2h 59m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/_Poster-b14f2fa0-8421-11f1-b4be-190ae158312e.jpg",
+      "bmsUrl": "https://www.district.in/movies/athimanoharam-movie-tickets-in-hyderabad-MV228541",
+      "districtUrl": "https://www.district.in/movies/athimanoharam-movie-tickets-in-hyderabad-MV228541",
       "bmsQuery": "Athimanoharam Hyderabad",
       "districtQuery": "Athimanoharam Hyderabad",
       "theatres": [
-        "amb-gachibowli",
-        "pvr-nexus-kukatpally",
-        "pvr-inorbit-cyberabad",
-        "inox-gvk-one",
-        "cinepolis-lulu",
-        "pvr-panjagutta",
-        "aparna-nallagandla"
-      ]
+        "cinepolis-ccpl-mall-malkajgiri-hyderabad",
+        "cinepolis-lulu-mall-formerly-manjeera-hyderabad",
+        "cinepolis-tnr-north-city-suchitra-hyderabad",
+        "inox-gsm-mall-madinaguda-hyderabad",
+        "inox-odeon-4k-laser-dolby-atmos-dts-x-rtc-x-roads",
+        "miraj-cinemas-anand-mall-and-movies-narsingi",
+        "miraj-cinemas-raghavendra-malkajgiri",
+        "moviemax-amr-ecil-secunderabad-hyderabad",
+        "pvr-lakeshore-mall-y-junction-hyderabad",
+        "pvr-next-galleria-mall-panjagutta-hyderabad",
+        "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad",
+        "pvr-preston-gachibowli-hyderabad",
+        "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad"
+      ],
+      "accent": "#3B7EA1",
+      "availableDates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "theatresByLanguageFormat": {
+        "Malayalam|2D": [
+          "cinepolis-ccpl-mall-malkajgiri-hyderabad",
+          "cinepolis-lulu-mall-formerly-manjeera-hyderabad",
+          "cinepolis-tnr-north-city-suchitra-hyderabad",
+          "inox-gsm-mall-madinaguda-hyderabad",
+          "inox-odeon-4k-laser-dolby-atmos-dts-x-rtc-x-roads",
+          "miraj-cinemas-anand-mall-and-movies-narsingi",
+          "miraj-cinemas-raghavendra-malkajgiri",
+          "moviemax-amr-ecil-secunderabad-hyderabad",
+          "pvr-lakeshore-mall-y-junction-hyderabad",
+          "pvr-next-galleria-mall-panjagutta-hyderabad",
+          "pvr-nexus-mall-formerly-forum-sujana-kukatpally-hyderabad",
+          "pvr-preston-gachibowli-hyderabad",
+          "pvr-superplex-inorbit-luxe-pxl-4dx-cyberabad"
+        ]
+      }
     },
     {
-      "id": "reality-2026",
-      "title": "Reality",
-      "status": "upcoming",
+      "id": "dist-212263",
+      "title": "Irandu Vaanam",
+      "status": "now_showing",
       "releaseDate": "2026-12-25",
-      "languages": ["Telugu"],
-      "formats": ["2D"],
+      "languages": [
+        "Tamil"
+      ],
+      "formats": [
+        "2D"
+      ],
       "formatsByLanguage": {
-        "Telugu": ["2D"]
+        "Tamil": [
+          "2D"
+        ]
       },
-      "formatSource": "verified",
-      "posterUrl": null,
-      "accent": "#6E60A8",
+      "formatSource": "live",
+      "duration": "2h 39m",
+      "certificate": "UA13+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/irundu-vaanam--86629df0-b8b4-11f1-a30f-d733c60f71dc.jpg",
+      "bmsUrl": "https://www.district.in/movies/irandu-vaanam-movie-tickets-in-hyderabad-MV212263",
+      "districtUrl": "https://www.district.in/movies/irandu-vaanam-movie-tickets-in-hyderabad-MV212263",
+      "bmsQuery": "Irandu Vaanam Hyderabad",
+      "districtQuery": "Irandu Vaanam Hyderabad",
+      "theatres": [],
+      "accent": "#6E60A8"
+    },
+    {
+      "id": "dist-210428",
+      "title": "Vrushakarma",
+      "status": "now_showing",
+      "releaseDate": "2026-12-04",
+      "languages": [
+        "Telugu",
+        "Hindi",
+        "Kannada",
+        "Malayalam",
+        "Tamil"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Telugu": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "3h 8m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/portrait-Recovered%20(8)-560df7c0-c9cd-11f0-a68c-63e373bca38c.jpg",
+      "bmsUrl": "https://www.district.in/movies/vrushakarma-movie-tickets-in-hyderabad-MV210428",
+      "districtUrl": "https://www.district.in/movies/vrushakarma-movie-tickets-in-hyderabad-MV210428",
+      "bmsQuery": "Vrushakarma Hyderabad",
+      "districtQuery": "Vrushakarma Hyderabad",
+      "theatres": [],
+      "accent": "#4F8A6B"
+    },
+    {
+      "id": "dist-223185",
+      "title": "Doraemon the Movie: New Nobita and the Castle of the Undersea Devil",
+      "status": "now_showing",
+      "releaseDate": "2026-10-02",
+      "languages": [
+        "Hindi",
+        "Telugu",
+        "Japanese",
+        "Tamil"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Hindi": [
+          "2D"
+        ],
+        "Telugu": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "1h 41m",
+      "certificate": "U",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/_Poster-6bdfa9b0-c15f-11f1-ad55-cf0d8513daad.jpg",
+      "bmsUrl": "https://www.district.in/movies/doraemon-the-movie-new-nobita-and-the-castle-of-the-undersea-devil-movie-tickets-in-hyderabad-MV223185",
+      "districtUrl": "https://www.district.in/movies/doraemon-the-movie-new-nobita-and-the-castle-of-the-undersea-devil-movie-tickets-in-hyderabad-MV223185",
+      "bmsQuery": "Doraemon the Movie: New Nobita and the Castle of the Undersea Devil Hyderabad",
+      "districtQuery": "Doraemon the Movie: New Nobita and the Castle of the Undersea Devil Hyderabad",
+      "theatres": [],
+      "accent": "#B55D3C"
+    },
+    {
+      "id": "dist-150826",
+      "title": "Ek Aur Kaal (2019)",
+      "status": "now_showing",
+      "releaseDate": "2019-11-08",
+      "languages": [
+        "Hindi"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Hindi": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": null,
+      "certificate": "UA",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/poster-vertical%20(34)-d48005f0-febd-11f1-8c32-3142e65659de.jpg",
+      "bmsUrl": "https://www.district.in/movies/ek-aur-kaal-2019-movie-tickets-in-hyderabad-MV150826",
+      "districtUrl": "https://www.district.in/movies/ek-aur-kaal-2019-movie-tickets-in-hyderabad-MV150826",
+      "bmsQuery": "Ek Aur Kaal (2019) Hyderabad",
+      "districtQuery": "Ek Aur Kaal (2019) Hyderabad",
+      "theatres": [],
+      "accent": "#2E8A87"
+    },
+    {
+      "id": "dist-224943",
+      "title": "Dada",
+      "status": "now_showing",
+      "releaseDate": "2026-12-24",
+      "languages": [
+        "Telugu"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Telugu": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 40m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/dada-poster-8b4d6530-aa8a-11f1-a34f-db50dbb91d4f.jpg",
+      "bmsUrl": "https://www.district.in/movies/dada-movie-tickets-in-hyderabad-MV224943",
+      "districtUrl": "https://www.district.in/movies/dada-movie-tickets-in-hyderabad-MV224943",
+      "bmsQuery": "Dada Hyderabad",
+      "districtQuery": "Dada Hyderabad",
+      "theatres": [],
+      "accent": "#3C8D5B"
+    },
+    {
+      "id": "dist-162221",
+      "title": "Simhadri (2003)",
+      "status": "now_showing",
+      "releaseDate": "2003-07-09",
+      "languages": [
+        "Telugu"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Telugu": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 50m",
+      "certificate": "UA",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/simhadri-e3ae9700-fd35-11f1-b202-4551496778bd.jpg",
+      "bmsUrl": "https://www.district.in/movies/simhadri-2003-movie-tickets-in-hyderabad-MV162221",
+      "districtUrl": "https://www.district.in/movies/simhadri-2003-movie-tickets-in-hyderabad-MV162221",
+      "bmsQuery": "Simhadri (2003) Hyderabad",
+      "districtQuery": "Simhadri (2003) Hyderabad",
+      "theatres": [],
+      "accent": "#C98B2B"
+    },
+    {
+      "id": "dist-176276",
+      "title": "Ramayana",
+      "status": "now_showing",
+      "releaseDate": "2026-11-05",
+      "languages": [
+        "Telugu",
+        "English",
+        "Hindi",
+        "Kannada",
+        "Malayalam",
+        "Tamil"
+      ],
+      "formats": [
+        "2D",
+        "3D"
+      ],
+      "formatsByLanguage": {
+        "Telugu": [
+          "2D",
+          "3D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "3h 15m",
+      "certificate": "U",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/ramyana%20(1)%20(1)-795b1200-d45b-11f1-bcfc-6d9ff8f3eae0.jpg",
+      "bmsUrl": "https://www.district.in/movies/ramayana-movie-tickets-in-hyderabad-MV176276",
+      "districtUrl": "https://www.district.in/movies/ramayana-movie-tickets-in-hyderabad-MV176276",
+      "bmsQuery": "Ramayana Hyderabad",
+      "districtQuery": "Ramayana Hyderabad",
+      "theatres": [],
+      "accent": "#B84747"
+    },
+    {
+      "id": "dist-239237",
+      "title": "Idupu Kayitham",
+      "status": "now_showing",
+      "releaseDate": "2026-12-11",
+      "languages": [
+        "Telugu"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Telugu": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 41m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/idupu-poster-adce71a0-df58-11f1-832b-f395af77baac.jpg",
+      "bmsUrl": "https://www.district.in/movies/idupu-kayitham-movie-tickets-in-hyderabad-MV239237",
+      "districtUrl": "https://www.district.in/movies/idupu-kayitham-movie-tickets-in-hyderabad-MV239237",
+      "bmsQuery": "Idupu Kayitham Hyderabad",
+      "districtQuery": "Idupu Kayitham Hyderabad",
+      "theatres": [],
+      "accent": "#D49B35"
+    },
+    {
+      "id": "dist-243942",
+      "title": "Alludu Seenu (2014)",
+      "status": "now_showing",
+      "releaseDate": "2014-07-25",
+      "languages": [
+        "Telugu"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Telugu": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 32m",
+      "certificate": "A",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/alllu-seenju-dfd3d0e0-f9df-11f1-aea1-13ef1ceac943.jpg",
+      "bmsUrl": "https://www.district.in/movies/alludu-seenu-2014-movie-tickets-in-hyderabad-MV243942",
+      "districtUrl": "https://www.district.in/movies/alludu-seenu-2014-movie-tickets-in-hyderabad-MV243942",
+      "bmsQuery": "Alludu Seenu (2014) Hyderabad",
+      "districtQuery": "Alludu Seenu (2014) Hyderabad",
+      "theatres": [],
+      "accent": "#3B7EA1"
+    },
+    {
+      "id": "dist-174475",
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "status": "now_showing",
+      "releaseDate": "2026-11-20",
+      "languages": [
+        "English"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "English": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 40m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/the-games--179b3ad0-b57b-11f1-8646-5371ba863b0f.jpg",
+      "bmsUrl": "https://www.district.in/movies/the-hunger-games-sunrise-on-the-reaping-movie-tickets-in-hyderabad-MV174475",
+      "districtUrl": "https://www.district.in/movies/the-hunger-games-sunrise-on-the-reaping-movie-tickets-in-hyderabad-MV174475",
+      "bmsQuery": "The Hunger Games: Sunrise on the Reaping Hyderabad",
+      "districtQuery": "The Hunger Games: Sunrise on the Reaping Hyderabad",
+      "theatres": [],
+      "accent": "#6E60A8"
+    },
+    {
+      "id": "dist-235531",
+      "title": "Reality",
+      "status": "now_showing",
+      "releaseDate": "2026-12-25",
+      "languages": [
+        "Telugu"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Telugu": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 44m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/_Poster-c08a64d0-c0a8-11f1-9c93-2174d917f614.jpg",
+      "bmsUrl": "https://www.district.in/movies/reality-movie-tickets-in-hyderabad-MV235531",
+      "districtUrl": "https://www.district.in/movies/reality-movie-tickets-in-hyderabad-MV235531",
       "bmsQuery": "Reality Hyderabad",
       "districtQuery": "Reality Hyderabad",
-      "theatres": [
-        "amb-gachibowli",
-        "prasads-multiplex",
-        "aaa-ameerpet",
-        "pvr-nexus-kukatpally",
-        "sandhya-70mm",
-        "sudarshan-35mm",
-        "cinepolis-lulu",
-        "asian-mukta-a2-attapur",
-        "aparna-nallagandla"
-      ]
+      "theatres": [],
+      "accent": "#4F8A6B"
     },
     {
-      "id": "jumanji-open-world",
+      "id": "dist-220211",
+      "title": "Anna from Mexico",
+      "status": "now_showing",
+      "releaseDate": "2026-12-24",
+      "languages": [
+        "Kannada"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Kannada": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 18m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/anna-from-maxico-a21edcb0-fe01-11f1-aba7-271433ac7106.jpg",
+      "bmsUrl": "https://www.district.in/movies/anna-from-mexico-movie-tickets-in-hyderabad-MV220211",
+      "districtUrl": "https://www.district.in/movies/anna-from-mexico-movie-tickets-in-hyderabad-MV220211",
+      "bmsQuery": "Anna from Mexico Hyderabad",
+      "districtQuery": "Anna from Mexico Hyderabad",
+      "theatres": [],
+      "accent": "#B55D3C"
+    },
+    {
+      "id": "dist-244225",
+      "title": "Rendu Aakasalu",
+      "status": "now_showing",
+      "releaseDate": "2026-12-25",
+      "languages": [
+        "Telugu"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Telugu": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 39m",
+      "certificate": "UA13+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/rendu-aakashalu-44300300-fdd3-11f1-9e78-f1fbcaf67fb6.jpg",
+      "bmsUrl": "https://www.district.in/movies/rendu-aakasalu-movie-tickets-in-hyderabad-MV244225",
+      "districtUrl": "https://www.district.in/movies/rendu-aakasalu-movie-tickets-in-hyderabad-MV244225",
+      "bmsQuery": "Rendu Aakasalu Hyderabad",
+      "districtQuery": "Rendu Aakasalu Hyderabad",
+      "theatres": [],
+      "accent": "#2E8A87"
+    },
+    {
+      "id": "dist-194537",
+      "title": "Spider-Man: Brand New Day",
+      "status": "now_showing",
+      "releaseDate": "2026-07-30",
+      "languages": [
+        "English",
+        "Hindi",
+        "Kannada",
+        "Malayalam",
+        "Tamil",
+        "Telugu"
+      ],
+      "formats": [
+        "3D"
+      ],
+      "formatsByLanguage": {
+        "English": [
+          "3D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 25m",
+      "certificate": "UA13+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/image-(29)-598ac6b0-6a24-11f1-8579-1756095b1930.jpg",
+      "bmsUrl": "https://www.district.in/movies/spider-man-brand-new-day-movie-tickets-in-hyderabad-MV194537",
+      "districtUrl": "https://www.district.in/movies/spider-man-brand-new-day-movie-tickets-in-hyderabad-MV194537",
+      "bmsQuery": "Spider-Man: Brand New Day Hyderabad",
+      "districtQuery": "Spider-Man: Brand New Day Hyderabad",
+      "theatres": [],
+      "accent": "#3C8D5B"
+    },
+    {
+      "id": "dist-220590",
+      "title": "Verity",
+      "status": "now_showing",
+      "releaseDate": "2026-10-02",
+      "languages": [
+        "English"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "English": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "1h 59m",
+      "certificate": "A",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/_Poster-237de010-9545-11f1-96a6-fffc47a57db7.jpg",
+      "bmsUrl": "https://www.district.in/movies/verity-movie-tickets-in-hyderabad-MV220590",
+      "districtUrl": "https://www.district.in/movies/verity-movie-tickets-in-hyderabad-MV220590",
+      "bmsQuery": "Verity Hyderabad",
+      "districtQuery": "Verity Hyderabad",
+      "theatres": [],
+      "accent": "#C98B2B"
+    },
+    {
+      "id": "dist-239374",
+      "title": "Miss Kalika Missing",
+      "status": "now_showing",
+      "releaseDate": "2026-12-18",
+      "languages": [
+        "Telugu"
+      ],
+      "formats": [
+        "2D"
+      ],
+      "formatsByLanguage": {
+        "Telugu": [
+          "2D"
+        ]
+      },
+      "formatSource": "live",
+      "duration": "2h 2m",
+      "certificate": "A",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/miss-0f41e710-e31d-11f1-a240-2542d9ca7c4e.png",
+      "bmsUrl": "https://www.district.in/movies/miss-kalika-missing-movie-tickets-in-hyderabad-MV239374",
+      "districtUrl": "https://www.district.in/movies/miss-kalika-missing-movie-tickets-in-hyderabad-MV239374",
+      "bmsQuery": "Miss Kalika Missing Hyderabad",
+      "districtQuery": "Miss Kalika Missing Hyderabad",
+      "theatres": [],
+      "accent": "#B84747"
+    },
+    {
+      "id": "dist-244291",
+      "title": "Venkatalakshmi Tho Yadadhi Kindhata",
+      "status": "upcoming",
+      "releaseDate": "2026-12-25",
+      "languages": [
+        "Telugu"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": "2h 30m",
+      "certificate": "A",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/venkathalakshmi-decc6130-fd3b-11f1-b9ba-f30dfe288a89.jpg",
+      "bmsUrl": "https://www.district.in/movies/venkatalakshmi-tho-yadadhi-kindhata-movie-tickets-in-hyderabad-MV244291",
+      "districtUrl": "https://www.district.in/movies/venkatalakshmi-tho-yadadhi-kindhata-movie-tickets-in-hyderabad-MV244291",
+      "bmsQuery": "Venkatalakshmi Tho Yadadhi Kindhata Hyderabad",
+      "districtQuery": "Venkatalakshmi Tho Yadadhi Kindhata Hyderabad",
+      "theatres": [],
+      "accent": "#3C8D5B"
+    },
+    {
+      "id": "dist-240853",
+      "title": "Avira",
+      "status": "upcoming",
+      "releaseDate": "2026-12-25",
+      "languages": [
+        "Tamil"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": "2h 18m",
+      "certificate": "UA7+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/avira-b1f51d00-e981-11f1-82bf-37e47428ba86.jpg",
+      "bmsUrl": "https://www.district.in/movies/avira-movie-tickets-in-hyderabad-MV240853",
+      "districtUrl": "https://www.district.in/movies/avira-movie-tickets-in-hyderabad-MV240853",
+      "bmsQuery": "Avira Hyderabad",
+      "districtQuery": "Avira Hyderabad",
+      "theatres": [],
+      "accent": "#C98B2B"
+    },
+    {
+      "id": "dist-242779",
+      "title": "BTS World Tour Arirang in Jakarta: Live Viewing",
+      "status": "upcoming",
+      "releaseDate": "2026-12-29",
+      "languages": [
+        "Korean"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": "3h 15m",
+      "certificate": "UA13+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/BTS%20(2)-2de057e0-f459-11f1-b07d-01982bb8e048.jpg",
+      "bmsUrl": "https://www.district.in/movies/bts-world-tour-arirang-in-jakarta-live-viewing-movie-tickets-in-hyderabad-MV242779",
+      "districtUrl": "https://www.district.in/movies/bts-world-tour-arirang-in-jakarta-live-viewing-movie-tickets-in-hyderabad-MV242779",
+      "bmsQuery": "BTS World Tour Arirang in Jakarta: Live Viewing Hyderabad",
+      "districtQuery": "BTS World Tour Arirang in Jakarta: Live Viewing Hyderabad",
+      "theatres": [],
+      "accent": "#B84747"
+    },
+    {
+      "id": "dist-241407",
+      "title": "Lord Gaaga",
+      "status": "upcoming",
+      "releaseDate": "2026-12-31",
+      "languages": [
+        "Kannada"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/lord-%20(1)-e5a33360-ed84-11f1-9b62-6db457a91eda.jpg",
+      "bmsUrl": "https://www.district.in/movies/lord-gaaga-movie-tickets-in-hyderabad-MV241407",
+      "districtUrl": "https://www.district.in/movies/lord-gaaga-movie-tickets-in-hyderabad-MV241407",
+      "bmsQuery": "Lord Gaaga Hyderabad",
+      "districtQuery": "Lord Gaaga Hyderabad",
+      "theatres": [],
+      "accent": "#D49B35"
+    },
+    {
+      "id": "dist-207368",
       "title": "Jumanji: Open World",
       "status": "upcoming",
       "releaseDate": "2026-12-31",
-      "languages": ["English", "Telugu", "Hindi", "Tamil"],
-      "formats": ["2D", "3D", "IMAX 2D", "4DX"],
-      "formatsByLanguage": {
-        "English": ["2D", "3D", "IMAX 2D", "4DX"],
-        "Telugu": ["2D", "3D"],
-        "Hindi": ["2D", "3D", "4DX"],
-        "Tamil": ["2D", "3D"]
-      },
+      "languages": [
+        "English",
+        "Hindi",
+        "Tamil",
+        "Telugu"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
       "formatSource": "verified",
-      "posterUrl": null,
-      "accent": "#4F8A6B",
-      "bmsQuery": "Jumanji Open World Hyderabad",
-      "districtQuery": "Jumanji Open World Hyderabad",
-      "theatres": [
-        "prasads-multiplex",
-        "amb-gachibowli",
-        "pvr-inorbit-cyberabad",
-        "pvr-nexus-kukatpally",
-        "pvr-lakeshore",
-        "inox-gvk-one",
-        "cinepolis-lulu",
-        "mythri-sarath-city",
-        "aparna-nallagandla"
-      ]
+      "duration": "2h 1m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/jumaji-heart--522b9120-d2b0-11f1-b756-a1a819fd770d.jpg",
+      "bmsUrl": "https://www.district.in/movies/jumanji-open-world-movie-tickets-in-hyderabad-MV207368",
+      "districtUrl": "https://www.district.in/movies/jumanji-open-world-movie-tickets-in-hyderabad-MV207368",
+      "bmsQuery": "Jumanji: Open World Hyderabad",
+      "districtQuery": "Jumanji: Open World Hyderabad",
+      "theatres": [],
+      "accent": "#3B7EA1"
     },
     {
-      "id": "mysaa-2027",
-      "title": "Mysaa",
+      "id": "dist-238331",
+      "title": "Sangeetha Bar & Restaurant",
+      "status": "upcoming",
+      "releaseDate": "2026-12-31",
+      "languages": [
+        "Kannada",
+        "Tamil",
+        "Telugu",
+        "Hindi"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/sangeeta-bar-poster-0cf92800-d937-11f1-8b87-9109daf98a40.jpg",
+      "bmsUrl": "https://www.district.in/movies/sangeetha-bar-restaurant-movie-tickets-in-hyderabad-MV238331",
+      "districtUrl": "https://www.district.in/movies/sangeetha-bar-restaurant-movie-tickets-in-hyderabad-MV238331",
+      "bmsQuery": "Sangeetha Bar & Restaurant Hyderabad",
+      "districtQuery": "Sangeetha Bar & Restaurant Hyderabad",
+      "theatres": [],
+      "accent": "#6E60A8"
+    },
+    {
+      "id": "dist-230755",
+      "title": "Reunion",
+      "status": "upcoming",
+      "releaseDate": "2026-12-31",
+      "languages": [
+        "Tamil"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": "2h 7m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/_Poster-a4eb85a0-a209-11f1-9a4f-35638bba832c.jpg",
+      "bmsUrl": "https://www.district.in/movies/reunion-movie-tickets-in-hyderabad-MV230755",
+      "districtUrl": "https://www.district.in/movies/reunion-movie-tickets-in-hyderabad-MV230755",
+      "bmsQuery": "Reunion Hyderabad",
+      "districtQuery": "Reunion Hyderabad",
+      "theatres": [],
+      "accent": "#4F8A6B"
+    },
+    {
+      "id": "dist-226388",
+      "title": "Rubam",
+      "status": "upcoming",
+      "releaseDate": "2026-12-31",
+      "languages": [
+        "Tamil"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/_Poster%20(5)-40027970-6f8a-11f1-8d86-f3eb685acf14.jpg",
+      "bmsUrl": "https://www.district.in/movies/rubam-movie-tickets-in-hyderabad-MV226388",
+      "districtUrl": "https://www.district.in/movies/rubam-movie-tickets-in-hyderabad-MV226388",
+      "bmsQuery": "Rubam Hyderabad",
+      "districtQuery": "Rubam Hyderabad",
+      "theatres": [],
+      "accent": "#B55D3C"
+    },
+    {
+      "id": "dist-242398",
+      "title": "Aayiram Jenmengal",
+      "status": "upcoming",
+      "releaseDate": "2026-12-31",
+      "languages": [
+        "Tamil"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/aayriam-jenmengal-dd183b10-f2d3-11f1-840a-a16ae9c10dd8.jpg",
+      "bmsUrl": "https://www.district.in/movies/aayiram-jenmengal-movie-tickets-in-hyderabad-MV242398",
+      "districtUrl": "https://www.district.in/movies/aayiram-jenmengal-movie-tickets-in-hyderabad-MV242398",
+      "bmsQuery": "Aayiram Jenmengal Hyderabad",
+      "districtQuery": "Aayiram Jenmengal Hyderabad",
+      "theatres": [],
+      "accent": "#2E8A87"
+    },
+    {
+      "id": "dist-244293",
+      "title": "Samudra Manthana",
+      "status": "upcoming",
+      "releaseDate": "2026-12-31",
+      "languages": [
+        "Kannada"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": "2h 17m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/samuundr-manthoon-4aa93a80-fd33-11f1-b9ba-f30dfe288a89.jpg",
+      "bmsUrl": "https://www.district.in/movies/samudra-manthana-movie-tickets-in-hyderabad-MV244293",
+      "districtUrl": "https://www.district.in/movies/samudra-manthana-movie-tickets-in-hyderabad-MV244293",
+      "bmsQuery": "Samudra Manthana Hyderabad",
+      "districtQuery": "Samudra Manthana Hyderabad",
+      "theatres": [],
+      "accent": "#3C8D5B"
+    },
+    {
+      "id": "dist-239098",
+      "title": "Vedaat Marathe Veer Daudale Saat",
       "status": "upcoming",
       "releaseDate": "2027-01-01",
-      "languages": ["Telugu", "Hindi", "Tamil", "Kannada", "Malayalam"],
-      "formats": ["2D", "Dolby Atmos"],
-      "formatsByLanguage": {
-        "Telugu": ["2D", "Dolby Atmos"],
-        "Hindi": ["2D"],
-        "Tamil": ["2D"],
-        "Kannada": ["2D"],
-        "Malayalam": ["2D"]
-      },
+      "languages": [
+        "Marathi"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
       "formatSource": "verified",
-      "posterUrl": null,
-      "accent": "#B55D3C",
-      "bmsQuery": "Mysaa Hyderabad",
-      "districtQuery": "Mysaa Hyderabad",
-      "theatres": [
-        "amb-gachibowli",
-        "prasads-multiplex",
-        "aaa-ameerpet",
-        "sandhya-70mm",
-        "sudarshan-35mm",
-        "pvr-nexus-kukatpally",
-        "pvr-inorbit-cyberabad",
-        "inox-gvk-one",
-        "cinepolis-lulu",
-        "mythri-sarath-city",
-        "aparna-nallagandla"
-      ]
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/veedat-939ee0a0-de57-11f1-94bb-653a74d18dca.jpg",
+      "bmsUrl": "https://www.district.in/movies/vedaat-marathe-veer-daudale-saat-movie-tickets-in-hyderabad-MV239098",
+      "districtUrl": "https://www.district.in/movies/vedaat-marathe-veer-daudale-saat-movie-tickets-in-hyderabad-MV239098",
+      "bmsQuery": "Vedaat Marathe Veer Daudale Saat Hyderabad",
+      "districtQuery": "Vedaat Marathe Veer Daudale Saat Hyderabad",
+      "theatres": [],
+      "accent": "#C98B2B"
     },
     {
-      "id": "visa-vintara-saradaga",
+      "id": "dist-239419",
+      "title": "Marriage Story",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Tamil"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": "1h 57m",
+      "certificate": "UA13+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/marriage-story-754a61b0-df51-11f1-acb7-3176f177ae04.jpg",
+      "bmsUrl": "https://www.district.in/movies/marriage-story-movie-tickets-in-hyderabad-MV239419",
+      "districtUrl": "https://www.district.in/movies/marriage-story-movie-tickets-in-hyderabad-MV239419",
+      "bmsQuery": "Marriage Story Hyderabad",
+      "districtQuery": "Marriage Story Hyderabad",
+      "theatres": [],
+      "accent": "#B84747"
+    },
+    {
+      "id": "dist-243500",
+      "title": "Life of Nitin",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Kannada"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/life-of-nitin-94905210-f91d-11f1-af13-bfe6aba40553.jpg",
+      "bmsUrl": "https://www.district.in/movies/life-of-nitin-movie-tickets-in-hyderabad-MV243500",
+      "districtUrl": "https://www.district.in/movies/life-of-nitin-movie-tickets-in-hyderabad-MV243500",
+      "bmsQuery": "Life of Nitin Hyderabad",
+      "districtQuery": "Life of Nitin Hyderabad",
+      "theatres": [],
+      "accent": "#D49B35"
+    },
+    {
+      "id": "dist-242278",
+      "title": "Premaku Namaskaram",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Telugu"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/premakku-poster-b7516020-f213-11f1-8b02-5b6150e5c086.png",
+      "bmsUrl": "https://www.district.in/movies/premaku-namaskaram-movie-tickets-in-hyderabad-MV242278",
+      "districtUrl": "https://www.district.in/movies/premaku-namaskaram-movie-tickets-in-hyderabad-MV242278",
+      "bmsQuery": "Premaku Namaskaram Hyderabad",
+      "districtQuery": "Premaku Namaskaram Hyderabad",
+      "theatres": [],
+      "accent": "#3B7EA1"
+    },
+    {
+      "id": "dist-244600",
+      "title": "Veera Manikanta",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Telugu"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/telugu-421363c0-fe03-11f1-aa36-d13aa6363958.jpg",
+      "bmsUrl": "https://www.district.in/movies/veera-manikanta-movie-tickets-in-hyderabad-MV244600",
+      "districtUrl": "https://www.district.in/movies/veera-manikanta-movie-tickets-in-hyderabad-MV244600",
+      "bmsQuery": "Veera Manikanta Hyderabad",
+      "districtQuery": "Veera Manikanta Hyderabad",
+      "theatres": [],
+      "accent": "#6E60A8"
+    },
+    {
+      "id": "dist-244612",
+      "title": "Harihara Putra",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Malayalam",
+        "Hindi"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/harihara-putra-5b8217a0-fe05-11f1-a65d-398d5efa246e.jpg",
+      "bmsUrl": "https://www.district.in/movies/harihara-putra-movie-tickets-in-hyderabad-MV244612",
+      "districtUrl": "https://www.district.in/movies/harihara-putra-movie-tickets-in-hyderabad-MV244612",
+      "bmsQuery": "Harihara Putra Hyderabad",
+      "districtQuery": "Harihara Putra Hyderabad",
+      "theatres": [],
+      "accent": "#4F8A6B"
+    },
+    {
+      "id": "dist-242794",
+      "title": "Asareeri",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Tamil",
+        "Telugu"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/asareeri-f3c24310-f3b9-11f1-855f-8dac463a26cd.jpg",
+      "bmsUrl": "https://www.district.in/movies/asareeri-movie-tickets-in-hyderabad-MV242794",
+      "districtUrl": "https://www.district.in/movies/asareeri-movie-tickets-in-hyderabad-MV242794",
+      "bmsQuery": "Asareeri Hyderabad",
+      "districtQuery": "Asareeri Hyderabad",
+      "theatres": [],
+      "accent": "#B55D3C"
+    },
+    {
+      "id": "dist-231030",
+      "title": "Super Kaand",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Gujarati"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/super-hero-d5f2c180-c622-11f1-8470-57303c509cbb.jpg",
+      "bmsUrl": "https://www.district.in/movies/super-kaand-movie-tickets-in-hyderabad-MV231030",
+      "districtUrl": "https://www.district.in/movies/super-kaand-movie-tickets-in-hyderabad-MV231030",
+      "bmsQuery": "Super Kaand Hyderabad",
+      "districtQuery": "Super Kaand Hyderabad",
+      "theatres": [],
+      "accent": "#2E8A87"
+    },
+    {
+      "id": "dist-169806",
+      "title": "Father",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Kannada",
+        "Malayalam",
+        "Telugu",
+        "Tamil",
+        "Hindi"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/_Poster-589c6630-a126-11f1-8b35-811cf660609f.jpg",
+      "bmsUrl": "https://www.district.in/movies/father-movie-tickets-in-hyderabad-MV169806",
+      "districtUrl": "https://www.district.in/movies/father-movie-tickets-in-hyderabad-MV169806",
+      "bmsQuery": "Father Hyderabad",
+      "districtQuery": "Father Hyderabad",
+      "theatres": [],
+      "accent": "#3C8D5B"
+    },
+    {
+      "id": "dist-243534",
+      "title": "Dildar",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Kannada"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/dildar--90af5c70-f91f-11f1-ab43-1be8ec7aa0e2.jpg",
+      "bmsUrl": "https://www.district.in/movies/dildar-movie-tickets-in-hyderabad-MV243534",
+      "districtUrl": "https://www.district.in/movies/dildar-movie-tickets-in-hyderabad-MV243534",
+      "bmsQuery": "Dildar Hyderabad",
+      "districtQuery": "Dildar Hyderabad",
+      "theatres": [],
+      "accent": "#C98B2B"
+    },
+    {
+      "id": "dist-237433",
+      "title": "Vidiyum Kaathiru",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Tamil"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/vidiyum-poster-aab3e7c0-face-11f1-9cc5-1df8e2e89f8b.jpg",
+      "bmsUrl": "https://www.district.in/movies/vidiyum-kaathiru-movie-tickets-in-hyderabad-MV237433",
+      "districtUrl": "https://www.district.in/movies/vidiyum-kaathiru-movie-tickets-in-hyderabad-MV237433",
+      "bmsQuery": "Vidiyum Kaathiru Hyderabad",
+      "districtQuery": "Vidiyum Kaathiru Hyderabad",
+      "theatres": [],
+      "accent": "#B84747"
+    },
+    {
+      "id": "dist-240135",
+      "title": "Manikanda",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Tamil",
+        "Kannada"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/manikarna-eng-d6748960-fe01-11f1-a6d4-d56c190b632c.jpg",
+      "bmsUrl": "https://www.district.in/movies/manikanda-movie-tickets-in-hyderabad-MV240135",
+      "districtUrl": "https://www.district.in/movies/manikanda-movie-tickets-in-hyderabad-MV240135",
+      "bmsQuery": "Manikanda Hyderabad",
+      "districtQuery": "Manikanda Hyderabad",
+      "theatres": [],
+      "accent": "#D49B35"
+    },
+    {
+      "id": "dist-244294",
+      "title": "Swarna Medini",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Kannada"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/swarna-medini-2cfb98e0-fd3b-11f1-9bf6-f523c11049b1.jpg",
+      "bmsUrl": "https://www.district.in/movies/swarna-medini-movie-tickets-in-hyderabad-MV244294",
+      "districtUrl": "https://www.district.in/movies/swarna-medini-movie-tickets-in-hyderabad-MV244294",
+      "bmsQuery": "Swarna Medini Hyderabad",
+      "districtQuery": "Swarna Medini Hyderabad",
+      "theatres": [],
+      "accent": "#3B7EA1"
+    },
+    {
+      "id": "dist-202929",
       "title": "VISA: Vintara Saradaga",
       "status": "upcoming",
       "releaseDate": "2027-01-01",
-      "languages": ["Telugu"],
-      "formats": ["2D"],
-      "formatsByLanguage": {
-        "Telugu": ["2D"]
-      },
+      "languages": [
+        "Telugu"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
       "formatSource": "verified",
-      "posterUrl": null,
-      "accent": "#2E8A87",
-      "bmsQuery": "VISA Vintara Saradaga Hyderabad",
-      "districtQuery": "VISA Vintara Saradaga Hyderabad",
-      "theatres": [
-        "amb-gachibowli",
-        "prasads-multiplex",
-        "aaa-ameerpet",
-        "pvr-nexus-kukatpally",
-        "pvr-panjagutta",
-        "inox-gvk-one",
-        "cinepolis-lulu",
-        "cinepolis-dsl-virtue",
-        "aparna-nallagandla"
-      ]
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/P%20VISA---Vintara-Saradaga%20(1)-5d9eab30-67b0-11f0-860b-0123967fd46d.jpg",
+      "bmsUrl": "https://www.district.in/movies/visa-vintara-saradaga-movie-tickets-in-hyderabad-MV202929",
+      "districtUrl": "https://www.district.in/movies/visa-vintara-saradaga-movie-tickets-in-hyderabad-MV202929",
+      "bmsQuery": "VISA: Vintara Saradaga Hyderabad",
+      "districtQuery": "VISA: Vintara Saradaga Hyderabad",
+      "theatres": [],
+      "accent": "#6E60A8"
+    },
+    {
+      "id": "dist-226893",
+      "title": "Werwulf",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "English"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/_Poster-fd7b4a30-744f-11f1-a3b5-cb759fb8cb11.jpg",
+      "bmsUrl": "https://www.district.in/movies/werwulf-movie-tickets-in-hyderabad-MV226893",
+      "districtUrl": "https://www.district.in/movies/werwulf-movie-tickets-in-hyderabad-MV226893",
+      "bmsQuery": "Werwulf Hyderabad",
+      "districtQuery": "Werwulf Hyderabad",
+      "theatres": [],
+      "accent": "#4F8A6B"
+    },
+    {
+      "id": "dist-201023",
+      "title": "Mysaa",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Telugu",
+        "Hindi",
+        "Tamil",
+        "Malayalam",
+        "Kannada"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": null,
+      "certificate": null,
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/_Poster-16a6b5b0-b64c-11f1-afe4-d12fb72d7736.jpg",
+      "bmsUrl": "https://www.district.in/movies/mysaa-movie-tickets-in-hyderabad-MV201023",
+      "districtUrl": "https://www.district.in/movies/mysaa-movie-tickets-in-hyderabad-MV201023",
+      "bmsQuery": "Mysaa Hyderabad",
+      "districtQuery": "Mysaa Hyderabad",
+      "theatres": [],
+      "accent": "#B55D3C"
+    },
+    {
+      "id": "dist-241504",
+      "title": "Navoria",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Tamil"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": "2h 28m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/navoria-071c5780-ee23-11f1-8536-dfeb32959ff6.jpg",
+      "bmsUrl": "https://www.district.in/movies/navoria-movie-tickets-in-hyderabad-MV241504",
+      "districtUrl": "https://www.district.in/movies/navoria-movie-tickets-in-hyderabad-MV241504",
+      "bmsQuery": "Navoria Hyderabad",
+      "districtQuery": "Navoria Hyderabad",
+      "theatres": [],
+      "accent": "#2E8A87"
+    },
+    {
+      "id": "dist-218947",
+      "title": "Jhimma 3",
+      "status": "upcoming",
+      "releaseDate": "2027-01-01",
+      "languages": [
+        "Marathi"
+      ],
+      "formats": [],
+      "formatsByLanguage": {},
+      "formatSource": "verified",
+      "duration": "2h 43m",
+      "certificate": "UA16+",
+      "posterUrl": "https://cdn.district.in/movies-assets/images/cinema/Jhimma3_Poster-82ce1730-357b-11f1-a05c-1f47ca0d3974.jpg",
+      "bmsUrl": "https://www.district.in/movies/jhimma-3-movie-tickets-in-hyderabad-MV218947",
+      "districtUrl": "https://www.district.in/movies/jhimma-3-movie-tickets-in-hyderabad-MV218947",
+      "bmsQuery": "Jhimma 3 Hyderabad",
+      "districtQuery": "Jhimma 3 Hyderabad",
+      "theatres": [],
+      "accent": "#3C8D5B"
     }
   ]
 }

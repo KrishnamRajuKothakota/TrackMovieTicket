@@ -11,11 +11,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from alert_engine import evaluate_alerts
+from district_scraper import fetch_district_snapshots_for_alerts
 from notify import dispatch_notification
 from providers import collect_snapshots
 
 ROOT = Path(__file__).resolve().parent.parent
 ALERTS_PATH = ROOT / "public" / "data" / "alerts.json"
+MOVIES_PATH = ROOT / "public" / "data" / "movies.json"
 
 
 def main() -> int:
@@ -35,8 +37,22 @@ def main() -> int:
         print("No active monitoring alerts — skipped live API call.")
         return 0
 
-    active_titles = sorted({str(a.get("movieTitle", "")).strip() for a in monitoring if a.get("movieTitle")})
-    snapshots, source_status = collect_snapshots(active_movie_titles=active_titles)
+    movies_by_id: dict[str, dict] = {}
+    if MOVIES_PATH.exists():
+        try:
+            movies_doc = json.loads(MOVIES_PATH.read_text(encoding="utf-8"))
+            movies_by_id = {m["id"]: m for m in movies_doc.get("movies", []) if m.get("id")}
+        except Exception:
+            movies_by_id = {}
+
+    # Priority 1: Free real-time District by Zomato live showtime snapshots
+    snapshots, source_status = fetch_district_snapshots_for_alerts(monitoring, movies_by_id)
+    if snapshots:
+        source_status = "live_district"
+    else:
+        active_titles = sorted({str(a.get("movieTitle", "")).strip() for a in monitoring if a.get("movieTitle")})
+        snapshots, source_status = collect_snapshots(active_movie_titles=active_titles)
+
     if not snapshots:
         payload["lastCheckedAt"] = now_iso
         payload["lastCheckSummary"] = f"Skipped: {source_status}"

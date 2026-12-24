@@ -14,9 +14,11 @@ export function MovieDetailScreen({
   onBack,
   onSetAlert,
 }: MovieDetailScreenProps) {
-  const bmsLink =
+  const bmsLink = `https://in.bookmyshow.com/explore/movies-hyderabad`;
+  const districtLink =
+    movie.districtUrl ||
     movie.bmsUrl ||
-    `https://in.bookmyshow.com/explore/movies-hyderabad`;
+    `https://www.district.in/movies/hyderabad-movie-tickets`;
   const hasPerLangFormats =
     movie.formatsByLanguage && Object.keys(movie.formatsByLanguage).length > 0;
 
@@ -146,7 +148,7 @@ export function MovieDetailScreen({
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
         <a
-          href="https://www.district.in/movies/hyderabad-movie-tickets"
+          href={districtLink}
           target="_blank"
           rel="noreferrer"
           className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#13151B] px-3 py-2.5 text-[12px] font-medium text-[#C8C6C0] transition hover:border-white/20 hover:text-white"

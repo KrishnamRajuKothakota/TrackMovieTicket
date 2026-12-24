@@ -2,7 +2,7 @@ name: Monitor Hyderabad Movie Alerts
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -19,20 +19,19 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Refresh Hyderabad movie catalog (manual run or every 6 hours)
+      - name: Refresh real-time Hyderabad movie catalog (District by Zomato)
         env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           APIFY_ACTOR_ID: ${{ secrets.APIFY_ACTOR_ID }}
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
-          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          SHOWTIMES_FEED_URL: ${{ secrets.SHOWTIMES_FEED_URL }}
         run: |
           HOUR=$(date -u +%H)
           MIN=$(date -u +%M)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || ([ "$((10#$HOUR % 6))" -eq 0 ] && [ "$((10#$MIN))" -lt 30 ]); then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || ([ "$((10#$HOUR % 2))" -eq 0 ] && [ "$((10#$MIN))" -lt 15 ]); then
             python scripts/fetch_movies.py
           else
-            echo "Skipping catalog refresh to preserve free API credits."
+            echo "Catalog fresh — skipping refresh."
           fi
 
       - name: Check active alert transitions and dispatch notifications
@@ -55,7 +54,7 @@ jobs:
             git config user.name "cinema-alert-bot"
             git config user.email "cinema-alert-bot@users.noreply.github.com"
             git add public/data/
-            git commit -m "chore(monitor): update catalog and alert states"
+            git commit -m "chore(monitor): update live District catalog and alert states"
             git push
             gh workflow run deploy.yml --ref main
           else

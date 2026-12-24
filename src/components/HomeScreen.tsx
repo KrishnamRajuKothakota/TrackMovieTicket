@@ -141,15 +141,17 @@ export function HomeScreen({
       </section>
 
       <footer className="pt-2 text-center text-[11px] leading-relaxed text-[#64666E]">
-        {source === 'live_apify'
+        {source === 'live_district'
+          ? 'Live Hyderabad data · District by Zomato (free, real-time)'
+          : source === 'live_apify'
           ? 'Live Hyderabad BookMyShow data (via Apify)'
           : source === 'live_serpapi'
           ? 'Live Hyderabad Google Showtimes data (via SerpAPI)'
           : source === 'live_feed'
           ? 'Live Hyderabad showtimes feed'
           : source === 'tmdb'
-          ? 'Live India movies via TMDB · Add APIFY_TOKEN or SERPAPI_API_KEY for real-time Hyderabad formats & tickets'
-          : 'Hyderabad listings (as of 24 Dec 2026) · Add APIFY_TOKEN or SERPAPI_API_KEY for real-time BMS data'}
+          ? 'India movies via TMDB · No live showtimes feed active'
+          : 'Hyderabad listings'}
       </footer>
     </div>
   );

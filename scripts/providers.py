@@ -224,7 +224,7 @@ def fetch_apify_bms_hyderabad() -> tuple[list[dict[str, Any]], list[ShowtimeSnap
     if not token:
         return [], [], [], "unconfigured"
 
-    actor_id = os.getenv("APIFY_ACTOR_ID", "abot-api~bookmyshow-scraper").strip()
+    actor_id = os.getenv("APIFY_ACTOR_ID", "abotapi~bookmyshow-scraper").strip()
     url = (
         f"https://api.apify.com/v2/acts/{urllib.parse.quote(actor_id, safe='~-')}"
         f"/run-sync-get-dataset-items?token={urllib.parse.quote(token, safe='')}&timeout=90"

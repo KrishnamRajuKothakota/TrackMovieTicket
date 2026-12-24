@@ -19,6 +19,7 @@ export interface Movie {
   accent?: string;
   bmsQuery?: string;
   bmsUrl?: string;
+  districtUrl?: string;
   districtQuery?: string;
   theatres: string[]; // Theatre IDs
   availableDates?: string[]; // Optional explicit YYYY-MM-DD list from live feed
@@ -65,6 +66,7 @@ export interface AlertRule {
   createdAt: string;
   triggeredAt?: string | null;
   bmsUrl?: string;
+  districtUrl?: string;
 }
 
 export interface AlertsFilePayload {

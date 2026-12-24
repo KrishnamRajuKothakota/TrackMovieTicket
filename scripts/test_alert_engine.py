@@ -5,6 +5,7 @@ from __future__ import annotations
 import unittest
 
 from alert_engine import ShowtimeSnapshot, evaluate_alerts, format_alert_message
+from bms_local import extract_json_ld_movies, extract_json_ld_showtimes
 from providers import normalize_apify_bms_records
 
 
@@ -194,6 +195,30 @@ class TestAlertEngine(unittest.TestCase):
         self.assertEqual(len(snapshots), 3)
         self.assertTrue(all(s.status == "open" for s in snapshots))
         self.assertEqual(len(theatres), 3)
+
+    def test_bms_local_json_ld_parsers(self):
+        html = '''
+        <html><head>
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"ItemList","itemListElement":[
+          {"@type":"ListItem","position":1,"item":{"@type":"Movie","name":"Dune: Part Three","inLanguage":["English","Hindi"],"datePublished":"2026-12-18","url":"https://in.bookmyshow.com/hyderabad/movies/dune"}}
+        ]}
+        </script>
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"ScreeningEvent","inLanguage":"English","videoFormat":"IMAX 2D","startDate":"2026-12-26T19:00:00+05:30","location":{"@type":"MovieTheater","name":"Prasads Multiplex: Hyderabad"}}
+        </script>
+        </head></html>
+        '''
+        movies = extract_json_ld_movies(html)
+        self.assertEqual(len(movies), 1)
+        self.assertEqual(movies[0]["title"], "Dune: Part Three")
+        self.assertEqual(movies[0]["languages"], ["English", "Hindi"])
+
+        snaps = extract_json_ld_showtimes(html, "dune-part-three", "Dune: Part Three")
+        self.assertEqual(len(snaps), 1)
+        self.assertEqual(snaps[0].format, "IMAX 2D")
+        self.assertEqual(snaps[0].theatre_name, "Prasads Multiplex: Hyderabad")
+        self.assertEqual(snaps[0].status, "open")
 
 
 if __name__ == "__main__":
