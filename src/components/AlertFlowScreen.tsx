@@ -87,6 +87,7 @@ export function AlertFlowScreen({
   }, [liveFormats]);
 
   const availableDates = useMemo(() => getAvailableDatesForMovie(movie), [movie]);
+  const openDatesSet = useMemo(() => new Set(movie.availableDates ?? []), [movie.availableDates]);
 
   // Set of theatre IDs currently known to screen this movie (or this exact Language+Format)
   const screeningTheatreIds = useMemo(() => {
@@ -405,11 +406,15 @@ export function AlertFlowScreen({
           </div>
         )}
 
-        {/* Step 3: Date Selection */}
+        {/* Step 3: Date Selection (Today through +15 days so unopened future dates can be tracked) */}
         {step === 3 && (
           <div className="space-y-2.5">
+            <p className="mb-1 text-[12px] text-[#8B8C94]">
+              Track any date up to 15 days ahead — including days not open yet.
+            </p>
             {availableDates.map((d) => {
               const active = date === d;
+              const isOpenNow = openDatesSet.has(d);
               return (
                 <button
                   key={d}
@@ -425,7 +430,20 @@ export function AlertFlowScreen({
                   }`}
                 >
                   <div>
-                    <p className="text-[15px] font-medium">{formatWeekday(d)}</p>
+                    <div className="flex items-center gap-2">
+                      <p className="text-[15px] font-medium">{formatWeekday(d)}</p>
+                      {openDatesSet.size > 0 && (
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] ${
+                            isOpenNow
+                              ? 'bg-[#34D399]/15 text-[#34D399]'
+                              : 'bg-white/[0.06] text-[#8B8C94]'
+                          }`}
+                        >
+                          {isOpenNow ? 'Open' : 'Not open yet'}
+                        </span>
+                      )}
+                    </div>
                     <p className="text-[12px] text-[#8B8C94]">{formatShortDate(d)}</p>
                   </div>
                   {active && <Check className="h-4.5 w-4.5 text-[#E5A93B]" />}

@@ -64,22 +64,34 @@ export function normalizeMoviesForToday(movies: Movie[], source: string): Movie[
   });
 }
 
+export const TRACKING_FUTURE_DAYS = 15;
+
 /**
- * Computes selectable dates for a movie in Hyderabad (up to next 10 days from today
- * for now_showing, or releaseDate..releaseDate+6 for upcoming).
+ * Computes selectable dates for a movie in Hyderabad up to 15 days in the future
+ * from today (IST), including dates whose bookings have NOT opened yet so users
+ * can track upcoming days (e.g. next Monday) before tickets go live.
  */
 export function getAvailableDatesForMovie(movie: Movie): string[] {
-  if (movie.availableDates && movie.availableDates.length > 0) {
-    return movie.availableDates;
-  }
-
   const today = getTodayIST();
-  if (movie.status === 'now_showing') {
-    return Array.from({ length: 7 }, (_, i) => addDaysISO(today, i));
-  }
+  const maxDate = addDaysISO(today, TRACKING_FUTURE_DAYS);
 
-  const start = diffDaysISO(today, movie.releaseDate) >= 0 ? movie.releaseDate : today;
-  return Array.from({ length: 6 }, (_, i) => addDaysISO(start, i));
+  const start =
+    movie.status === 'upcoming' && diffDaysISO(today, movie.releaseDate) > 0
+      ? movie.releaseDate
+      : today;
+
+  // Always include at least the release date if it falls past today+15
+  const totalDays = Math.max(0, diffDaysISO(start, maxDate));
+  const generated = Array.from({ length: totalDays + 1 }, (_, i) => addDaysISO(start, i));
+
+  // Preserve any extra explicit dates returned by a live feed without dropping future days
+  const merged = new Set<string>(generated);
+  for (const d of movie.availableDates ?? []) {
+    if (d >= start && d <= maxDate) {
+      merged.add(d);
+    }
+  }
+  return Array.from(merged).sort();
 }
 
 export function formatShortDate(isoDate: string): string {
