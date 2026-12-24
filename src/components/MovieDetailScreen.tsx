@@ -116,7 +116,7 @@ export function MovieDetailScreen({
                 <p className="mt-1 text-[14px] text-[#F4F2EE]">
                   {movie.formats.length > 0
                     ? movie.formats.join(', ')
-                    : 'Not provided by TMDB — connect APIFY_TOKEN or SERPAPI_API_KEY for live formats'}
+                    : 'Not announced yet — tap Set Alert and choose Any Format'}
                 </p>
               </div>
             </div>

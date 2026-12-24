@@ -220,6 +220,36 @@ class TestAlertEngine(unittest.TestCase):
         self.assertEqual(snaps[0].theatre_name, "Prasads Multiplex: Hyderabad")
         self.assertEqual(snaps[0].status, "open")
 
+    def test_any_format_matches_unannounced_upcoming_movie(self):
+        alert = _make_alert()
+        alert["format"] = "Any Format"
+        snaps = [
+            ShowtimeSnapshot(
+                "golkonda-echoes-sample",
+                "Golkonda Echoes",
+                "Telugu",
+                "4DX-2D",
+                "2026-12-26",
+                "amb-gachibowli",
+                "AMB Cinemas: Gachibowli",
+                "open",
+            ),
+            # Mismatched language MUST still be ignored
+            ShowtimeSnapshot(
+                "golkonda-echoes-sample",
+                "Golkonda Echoes",
+                "Hindi",
+                "2D",
+                "2026-12-26",
+                "prasads-multiplex",
+                "Prasads Multiplex: Hyderabad",
+                "open",
+            ),
+        ]
+        _, triggered = evaluate_alerts([alert], snaps)
+        self.assertEqual(len(triggered), 1)
+        self.assertEqual(triggered[0].theatre_id, "amb-gachibowli")
+
 
 if __name__ == "__main__":
     unittest.main()

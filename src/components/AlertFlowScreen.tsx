@@ -263,10 +263,37 @@ export function AlertFlowScreen({
         {step === 2 && (
           <div className="space-y-2.5">
             {availableFormats.length === 0 ? (
-              <div className="rounded-2xl border border-white/[0.08] bg-[#13151B] p-5 text-[13px] leading-relaxed text-[#9B9CA4]">
-                No live format data is available yet for <strong className="text-white">{movie.title}</strong> ({language}).
-                TMDB does not publish real-time cinema formats — add <code className="text-[#E5A93B]">APIFY_TOKEN</code> or <code className="text-[#E5A93B]">SERPAPI_API_KEY</code> in GitHub Secrets to pull live BookMyShow/Google Showtimes formats automatically.
-              </div>
+              <>
+                <p className="mb-1 rounded-xl border border-white/[0.07] bg-[#13151B] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#9B9CA4]">
+                  Formats aren't announced yet for <strong className="text-white">{movie.title}</strong> ({language}). Select <strong className="text-white">Any Format</strong> to get notified as soon as any show opens.
+                </p>
+                {(() => {
+                  const active = format === 'Any Format';
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFormat('Any Format');
+                        setSelectedTheatreIds([]);
+                        setValidationError('');
+                      }}
+                      className={`flex w-full items-center justify-between rounded-2xl border px-4 py-4 text-left transition ${
+                        active
+                          ? 'border-[#E5A93B] bg-[#E5A93B]/12 text-white'
+                          : 'border-white/[0.08] bg-[#13151B] text-[#D8D6D0] hover:border-white/20 hover:bg-[#191C24]'
+                      }`}
+                    >
+                      <div>
+                        <p className="text-[15px] font-medium">Any Format</p>
+                        <p className="mt-0.5 text-[12px] text-[#8B8C94]">
+                          Triggers on the first open format for this language
+                        </p>
+                      </div>
+                      {active && <Check className="h-4.5 w-4.5 shrink-0 text-[#E5A93B]" />}
+                    </button>
+                  );
+                })()}
+              </>
             ) : (
               availableFormats.map((fmt) => {
                 const active = format === fmt;

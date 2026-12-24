@@ -115,7 +115,7 @@ def evaluate_alerts(
                 for snap in snapshots
                 if _matches_movie(alert, snap)
                 and _norm(snap.language) == target_lang
-                and _norm(snap.format) == target_fmt
+                and (target_fmt == "any format" or _norm(snap.format) == target_fmt)
                 and (snap.date or "").strip() == target_date
                 and _matches_theatre(target, snap)
             ]
