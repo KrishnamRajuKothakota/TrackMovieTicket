@@ -159,7 +159,20 @@ def main() -> int:
             )
             return 0
 
-    # Optional fallback: TMDB (only if District failed AND TMDB_API_KEY is set)
+    # Optional fallback: TMDB (NEVER overwrite an existing live_district catalog that already has formats & upcoming!)
+    existing_has_live = False
+    if MOVIES_PATH.exists():
+        try:
+            prev_doc = json.loads(MOVIES_PATH.read_text(encoding="utf-8"))
+            if prev_doc.get("source") in ("live_district", "live_apify") and prev_doc.get("movies"):
+                existing_has_live = True
+        except Exception:
+            existing_has_live = False
+
+    if existing_has_live:
+        print("Keeping existing live_district catalog intact (refusing to overwrite with format-less TMDB fallback).")
+        return 0
+
     tmdb_secret = os.getenv("TMDB_API_KEY", "").strip()
     if tmdb_secret:
         try:

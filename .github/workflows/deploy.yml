@@ -29,7 +29,9 @@ jobs:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           SHOWTIMES_FEED_URL: ${{ secrets.SHOWTIMES_FEED_URL }}
-        run: python scripts/fetch_movies.py
+        run: |
+          python scripts/fetch_movies.py
+          python -c "import json, pathlib; d=json.loads(pathlib.Path('public/data/movies.json').read_text(encoding='utf-8')); ms=d['movies']; print('FINAL CATALOG:', d['source'], 'total=', len(ms), 'now=', sum(m['status']=='now_showing' for m in ms), 'upcoming=', sum(m['status']=='upcoming' for m in ms), 'with_formats=', sum(bool(m.get('formats')) for m in ms))"
       - uses: actions/setup-node@v4
         with:
           node-version: 22

@@ -1,10 +1,6 @@
-const CACHE_NAME = 'cinema-hyd-v1';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'cinema-hyd-v2';
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => {})
-  );
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
@@ -22,13 +18,24 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Always prefer network for live JSON data files so movie/alert updates are fresh
-  if (url.pathname.includes('/data/')) {
+  if (url.origin !== self.location.origin) return;
+
+  // Network-first for HTML navigations and live JSON data so deploys & updates show immediately
+  const isNavigation =
+    request.mode === 'navigate' ||
+    request.destination === 'document' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('.html');
+  const isData = url.pathname.includes('/data/');
+
+  if (isNavigation || isData) {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+          }
           return res;
         })
         .catch(() => caches.match(request))
@@ -36,19 +43,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Hashed JS/CSS assets are safe to cache-first once downloaded
   event.respondWith(
     caches.match(request).then(
       (cached) =>
         cached ||
-        fetch(request)
-          .then((res) => {
-            if (res && res.status === 200 && url.origin === self.location.origin) {
-              const clone = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
-            }
-            return res;
-          })
-          .catch(() => cached)
+        fetch(request).then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+          }
+          return res;
+        })
     )
   );
 });
