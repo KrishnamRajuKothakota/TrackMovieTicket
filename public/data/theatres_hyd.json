@@ -115,7 +115,19 @@
       "id": "mythri-sarath-city",
       "name": "Allu Cinemas: Kokapet",
       "area": "Kokapet",
+      "formats": ["2D", "3D", "Dolby Cinema", "Dolby Atmos"]
+    },
+    {
+      "id": "aparna-nallagandla",
+      "name": "Aparna Cinemas: Nallagandla",
+      "area": "Nallagandla",
       "formats": ["2D", "3D", "Dolby Atmos"]
+    },
+    {
+      "id": "pvr-lakeshore",
+      "name": "PVR: Lakeshore, Y Junction",
+      "area": "Kukatpally",
+      "formats": ["2D", "3D", "4DX", "PXL", "Dolby Atmos"]
     },
     {
       "id": "asian-m-cube-attapur",

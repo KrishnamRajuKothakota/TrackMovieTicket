@@ -140,9 +140,9 @@ export function HomeScreen({
       </section>
 
       <footer className="pt-2 text-center text-[11px] leading-relaxed text-[#64666E]">
-        {source === 'sample'
-          ? 'Hyderabad sample catalog · Add TMDB_API_KEY in GitHub Secrets for live listings.'
-          : 'Live Hyderabad catalog'}
+        {source === 'tmdb'
+          ? 'Live India / Hyderabad catalog via TMDB'
+          : 'Hyderabad listings (as of 24 Dec 2026) · Add TMDB_API_KEY in GitHub Secrets for auto-refresh.'}
       </footer>
     </div>
   );
