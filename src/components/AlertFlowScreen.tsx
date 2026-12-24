@@ -7,17 +7,19 @@ import {
   formatWeekday,
   getAvailableDatesForMovie,
 } from '../lib/dates';
-import { loadLikedTheatres, saveLikedTheatres } from '../lib/storage';
 
 interface AlertFlowScreenProps {
   movie: Movie;
   allTheatres: Theatre[];
+  likedTheatreIds: string[];
+  onToggleLikeTheatre: (theatreId: string) => void;
   onCancel: () => void;
   onConfirm: (selection: {
     language: string;
     format: string;
     date: string;
     theatres: AlertTheatreSelection[];
+    specialScreensOnly: boolean;
   }) => void;
 }
 
@@ -56,6 +58,8 @@ const PREMIUM_TARGET_FORMATS = [
 export function AlertFlowScreen({
   movie,
   allTheatres,
+  likedTheatreIds,
+  onToggleLikeTheatre,
   onCancel,
   onConfirm,
 }: AlertFlowScreenProps) {
@@ -64,7 +68,7 @@ export function AlertFlowScreen({
   const [format, setFormat] = useState<string>('');
   const [date, setDate] = useState<string>('');
   const [selectedTheatreIds, setSelectedTheatreIds] = useState<string[]>([]);
-  const [likedTheatreIds, setLikedTheatreIds] = useState<string[]>(() => loadLikedTheatres());
+  const [specialScreensOnly, setSpecialScreensOnly] = useState<boolean>(false);
   const [theatreQuery, setTheatreQuery] = useState<string>('');
   const [validationError, setValidationError] = useState<string>('');
 
@@ -148,13 +152,7 @@ export function AlertFlowScreen({
   );
 
   const toggleLikeTheatre = (theatreId: string) => {
-    setLikedTheatreIds((prev) => {
-      const next = prev.includes(theatreId)
-        ? prev.filter((id) => id !== theatreId)
-        : [...prev, theatreId];
-      saveLikedTheatres(next);
-      return next;
-    });
+    onToggleLikeTheatre(theatreId);
   };
 
   const handleSelectLanguage = (lang: string) => {
@@ -248,6 +246,7 @@ export function AlertFlowScreen({
         format,
         date,
         theatres: selectedTheatres,
+        specialScreensOnly,
       });
     }
   };
@@ -581,6 +580,36 @@ export function AlertFlowScreen({
                   ))}
                 </ul>
               </div>
+            </div>
+
+            {/* Special Screens Only switch */}
+            <div className="flex items-start justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#13151B] p-4">
+              <div className="min-w-0">
+                <p className="text-[14px] font-semibold text-white">
+                  Special screens only
+                </p>
+                <p className="mt-1 text-[12px] leading-relaxed text-[#8B8C94]">
+                  Notify only for HDR by Barco, HDR, PCX, Dolby Cinema, PXL, LUXE, VIP, IMAX, 4DX, EPIQ, or ICE. Normal screens are ignored.
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={specialScreensOnly}
+                aria-label="Special screens only"
+                onClick={() => setSpecialScreensOnly((v) => !v)}
+                className={`relative mt-0.5 inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border transition-colors ${
+                  specialScreensOnly
+                    ? 'border-[#E5A93B] bg-[#E5A93B]'
+                    : 'border-white/15 bg-white/10'
+                }`}
+              >
+                <span
+                  className={`inline-block h-5 w-5 transform rounded-full bg-[#0B0C0F] shadow transition-transform ${
+                    specialScreensOnly ? 'translate-x-6' : 'translate-x-1'
+                  }`}
+                />
+              </button>
             </div>
 
             <p className="px-1 text-[12px] leading-relaxed text-[#7D7F87]">

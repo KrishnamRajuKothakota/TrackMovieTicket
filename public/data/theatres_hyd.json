@@ -21,8 +21,12 @@
       "formats": [
         "2D",
         "3D",
+        "Dolby Atmos",
+        "HDR",
+        "HDR by Barco",
+        "LUXE",
         "Laser",
-        "Dolby Atmos"
+        "VIP"
       ]
     },
     {
@@ -32,8 +36,9 @@
       "formats": [
         "2D",
         "3D",
+        "Dolby Atmos",
         "Dolby Cinema",
-        "Dolby Atmos"
+        "Dolby Cinema 2D"
       ]
     },
     {
@@ -570,7 +575,9 @@
         "2D",
         "3D",
         "4DX",
-        "Dolby Atmos"
+        "Dolby Atmos",
+        "LUXE",
+        "PXL"
       ]
     },
     {
@@ -581,8 +588,8 @@
         "2D",
         "3D",
         "4DX",
-        "PXL",
-        "Dolby Atmos"
+        "Dolby Atmos",
+        "PXL"
       ]
     },
     {
@@ -604,7 +611,9 @@
         "3D",
         "4DX",
         "IMAX 2D",
-        "IMAX 3D"
+        "IMAX 3D",
+        "LUXE",
+        "PXL"
       ]
     },
     {
@@ -633,8 +642,11 @@
       "formats": [
         "2D",
         "3D",
-        "PCX Screen",
-        "Dolby Atmos"
+        "Dolby Atmos",
+        "HDR",
+        "HDR by Barco",
+        "PCX",
+        "PCX Screen"
       ]
     },
     {

@@ -34,13 +34,20 @@ PREMIUM_FORMAT_PATTERNS: list[tuple[str, str]] = [
     (r"\bbarco\b", "Barco"),
     (r"\bhdr\b", "HDR"),
     (r"\bdolby\s*cinema\b", "Dolby Cinema 2D"),
+    (r"\bdolby\s*vision\b", "Dolby Vision"),
     (r"\bpcx\b", "PCX"),
     (r"\bpxl\b", "PXL"),
     (r"\bimax\b", "IMAX"),
     (r"\b4dx\b", "4DX"),
+    (r"\bmx4d\b", "MX4D"),
+    (r"\bscreenx\b", "ScreenX"),
     (r"\bepiq\b", "EPIQ"),
     (r"\bice\b", "ICE"),
     (r"\bluxe\b", "LUXE"),
+    (r"\bvip\b", "VIP"),
+    (r"\binsignia\b", "Insignia"),
+    (r"\bgold\s*class\b", "Gold Class"),
+    (r"\bms\s*infinity\s*vision\b", "MS Infinity Vision"),
     (r"\bdolby\s*atmos\b", "Dolby Atmos"),
     (r"\b4k\s*laser\b", "4K Laser"),
 ]
@@ -429,6 +436,7 @@ def parse_district_movie_sessions(
                             theatre_id=tid,
                             theatre_name=t_name,
                             status="open" if is_open else "unavailable",
+                            audi=audi,
                         )
                     )
 

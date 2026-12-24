@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Bell, CheckCircle2, Settings } from 'lucide-react';
+import { Bell, CheckCircle2, Heart, Settings } from 'lucide-react';
 import type {
   AlertRule,
   AlertTheatreSelection,
@@ -15,8 +15,10 @@ import type {
 import { normalizeMoviesForToday } from './lib/dates';
 import {
   createAlertId,
+  loadLikedTheatres,
   loadLocalAlerts,
   loadSettings,
+  saveLikedTheatres,
   saveLocalAlerts,
   saveSettings,
 } from './lib/storage';
@@ -25,6 +27,7 @@ import { HomeScreen } from './components/HomeScreen';
 import { MovieDetailScreen } from './components/MovieDetailScreen';
 import { AlertFlowScreen } from './components/AlertFlowScreen';
 import { AlertsDrawer } from './components/AlertsDrawer';
+import { WishlistDrawer } from './components/WishlistDrawer';
 import { SettingsModal } from './components/SettingsModal';
 
 export default function App() {
@@ -34,9 +37,11 @@ export default function App() {
   const [theatres, setTheatres] = useState<Theatre[]>([]);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
   const [alerts, setAlerts] = useState<AlertRule[]>(() => loadLocalAlerts());
+  const [likedTheatreIds, setLikedTheatreIds] = useState<string[]>(() => loadLikedTheatres());
   const [lastCheckedAt, setLastCheckedAt] = useState<string | null>(null);
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
   const [alertsOpen, setAlertsOpen] = useState(false);
+  const [wishlistOpen, setWishlistOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>('');
@@ -131,11 +136,22 @@ export default function App() {
     }
   };
 
+  const handleToggleLikeTheatre = (theatreId: string) => {
+    setLikedTheatreIds((prev) => {
+      const next = prev.includes(theatreId)
+        ? prev.filter((id) => id !== theatreId)
+        : [...prev, theatreId];
+      saveLikedTheatres(next);
+      return next;
+    });
+  };
+
   const handleConfirmAlert = async (selection: {
     language: string;
     format: string;
     date: string;
     theatres: AlertTheatreSelection[];
+    specialScreensOnly: boolean;
   }) => {
     if (!selectedMovie) return;
 
@@ -154,6 +170,7 @@ export default function App() {
       theatres: selection.theatres,
       theatreStates: initialStates,
       notifiedTheatres: [],
+      specialScreensOnly: selection.specialScreensOnly,
       status: 'monitoring',
       createdAt: new Date().toISOString(),
       triggeredAt: null,
@@ -201,6 +218,22 @@ export default function App() {
         </button>
 
         <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setWishlistOpen(true)}
+            aria-label="Theatre wishlist"
+            className="relative flex h-9 items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#13151B] px-3 text-[12px] font-medium text-[#D8D6D0] transition hover:border-white/20 hover:text-white"
+          >
+            <Heart
+              className={`h-3.5 w-3.5 ${
+                likedTheatreIds.length > 0
+                  ? 'fill-[#E5A93B] text-[#E5A93B]'
+                  : 'text-[#9B9CA4]'
+              }`}
+            />
+            <span className="tabular-nums">{likedTheatreIds.length}</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setAlertsOpen(true)}
@@ -262,6 +295,8 @@ export default function App() {
           <AlertFlowScreen
             movie={selectedMovie}
             allTheatres={theatres}
+            likedTheatreIds={likedTheatreIds}
+            onToggleLikeTheatre={handleToggleLikeTheatre}
             onCancel={() => {
               setScreen('movie');
               window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -272,6 +307,13 @@ export default function App() {
       </main>
 
       {/* Modals */}
+      <WishlistDrawer
+        open={wishlistOpen}
+        theatres={theatres}
+        likedIds={likedTheatreIds}
+        onToggleLike={handleToggleLikeTheatre}
+        onClose={() => setWishlistOpen(false)}
+      />
       <AlertsDrawer
         open={alertsOpen}
         alerts={alerts}

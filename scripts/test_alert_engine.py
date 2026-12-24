@@ -258,6 +258,73 @@ class TestAlertEngine(unittest.TestCase):
         self.assertIn("Dolby Cinema 2D", _extract_screen_tags("Dolby Cinema Screen"))
         self.assertIn("PCX", _extract_screen_tags("PCX Giant Screen"))
         self.assertIn("IMAX", _extract_screen_tags("IMAX Laser"))
+        self.assertIn("LUXE", _extract_screen_tags("LUXE Screen 2"))
+        self.assertIn("VIP", _extract_screen_tags("VIP AUDI 1"))
+
+    def test_special_screens_only_ignores_normal_screens(self):
+        alert = _make_alert()
+        alert["format"] = "Any Format"
+        alert["specialScreensOnly"] = True
+
+        # Only normal screens open -> MUST NOT alert
+        normal_snaps = [
+            ShowtimeSnapshot(
+                "golkonda-echoes-sample",
+                "Golkonda Echoes",
+                "Telugu",
+                "2D",
+                "2026-12-26",
+                "amb-gachibowli",
+                "AMB Cinemas: Gachibowli",
+                "open",
+                audi="SCREEN 2",
+            ),
+            ShowtimeSnapshot(
+                "golkonda-echoes-sample",
+                "Golkonda Echoes",
+                "Telugu",
+                "2D",
+                "2026-12-26",
+                "prasads-multiplex",
+                "Prasads Multiplex: Hyderabad",
+                "open",
+                audi="SCREEN 4",
+            ),
+        ]
+        _, triggered_normal = evaluate_alerts([alert], normal_snaps)
+        self.assertEqual(len(triggered_normal), 0)
+
+        # Special screen opens (e.g. HDR by Barco / PCX) -> MUST alert immediately
+        special_snaps = [
+            ShowtimeSnapshot(
+                "golkonda-echoes-sample",
+                "Golkonda Echoes",
+                "Telugu",
+                "2D",
+                "2026-12-26",
+                "amb-gachibowli",
+                "AMB Cinemas: Gachibowli",
+                "open",
+                audi="SCREEN 1 HDR by Barco",
+            ),
+            ShowtimeSnapshot(
+                "golkonda-echoes-sample",
+                "Golkonda Echoes",
+                "Telugu",
+                "PCX",
+                "2026-12-26",
+                "prasads-multiplex",
+                "Prasads Multiplex: Hyderabad",
+                "open",
+                audi="PCX Giant Screen",
+            ),
+        ]
+        _, triggered_special = evaluate_alerts([alert], special_snaps)
+        self.assertEqual(len(triggered_special), 2)
+        self.assertEqual(
+            {t.theatre_id for t in triggered_special},
+            {"amb-gachibowli", "prasads-multiplex"},
+        )
 
 
 if __name__ == "__main__":

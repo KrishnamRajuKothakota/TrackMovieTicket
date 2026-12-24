@@ -63,15 +63,22 @@ export function AlertsDrawer({
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span
-                          className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${
-                            isOpen
-                              ? 'bg-[#34D399]/15 text-[#34D399]'
-                              : 'bg-[#E5A93B]/15 text-[#E5A93B]'
-                          }`}
-                        >
-                          {isOpen ? 'Tickets Open' : 'Monitoring'}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                              isOpen
+                                ? 'bg-[#34D399]/15 text-[#34D399]'
+                                : 'bg-[#E5A93B]/15 text-[#E5A93B]'
+                            }`}
+                          >
+                            {isOpen ? 'Tickets Open' : 'Monitoring'}
+                          </span>
+                          {alert.specialScreensOnly && (
+                            <span className="inline-flex rounded-full border border-[#E5A93B]/30 bg-[#E5A93B]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#E5A93B]">
+                              Special Screens Only
+                            </span>
+                          )}
+                        </div>
                         <h3 className="mt-1.5 text-[15px] font-semibold text-white">
                           {alert.movieTitle}
                         </h3>

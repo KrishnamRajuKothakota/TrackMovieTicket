@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cinema-hyd-v2';
+const CACHE_NAME = 'cinema-hyd-v3';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

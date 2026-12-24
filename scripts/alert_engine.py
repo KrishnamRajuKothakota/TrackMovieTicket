@@ -21,6 +21,35 @@ from typing import Any
 
 NON_OPEN_STATES = {"unavailable", "hidden", "coming_soon", "unknown", ""}
 
+SPECIAL_SCREEN_TOKENS = (
+    "hdr by barco",
+    "barco",
+    "hdr",
+    "pcx",
+    "pxl",
+    "imax",
+    "4dx",
+    "epiq",
+    "ice",
+    "dolby cinema",
+    "dolby vision",
+    "dolby atmos",
+    "luxe",
+    "vip",
+    "insignia",
+    "mx4d",
+    "screenx",
+    "ms infinity vision",
+    "gold class",
+    "4k laser",
+)
+
+
+def is_special_screen(format_label: str, audi: str = "") -> bool:
+    """Return True if the format or auditorium label represents a special/premium screen."""
+    combined = f" {_norm(format_label)} {_norm(audi)} "
+    return any(token in combined for token in SPECIAL_SCREEN_TOKENS)
+
 
 @dataclass(frozen=True)
 class ShowtimeSnapshot:
@@ -32,6 +61,7 @@ class ShowtimeSnapshot:
     theatre_id: str
     theatre_name: str
     status: str  # "open" | "coming_soon" | "unavailable" | "hidden"
+    audi: str = ""
 
 
 @dataclass(frozen=True)
@@ -100,6 +130,7 @@ def evaluate_alerts(
         target_date = (alert.get("date") or "").strip()
 
         selected_theatres: list[dict[str, str]] = list(alert.get("theatres") or [])
+        special_only = bool(alert.get("specialScreensOnly", False))
         if not (1 <= len(selected_theatres) <= 5):
             # Ignore invalid alert configurations defensively
             updated_alerts.append(alert)
@@ -118,6 +149,7 @@ def evaluate_alerts(
                 and (target_fmt == "any format" or _norm(snap.format) == target_fmt)
                 and (snap.date or "").strip() == target_date
                 and _matches_theatre(target, snap)
+                and (not special_only or is_special_screen(snap.format, snap.audi))
             ]
 
             if not matching:

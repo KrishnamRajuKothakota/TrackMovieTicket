@@ -62,6 +62,7 @@ export interface AlertRule {
   theatres: AlertTheatreSelection[]; // Min 1, Max 5
   theatreStates: Record<string, BookingState>;
   notifiedTheatres: string[];
+  specialScreensOnly?: boolean;
   status: 'monitoring' | 'triggered';
   createdAt: string;
   triggeredAt?: string | null;
