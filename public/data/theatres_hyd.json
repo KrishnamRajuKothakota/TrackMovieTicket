@@ -1,0 +1,127 @@
+{
+  "city": "Hyderabad",
+  "updatedAt": "2026-12-24T15:00:00+05:30",
+  "source": "curated_osm_hyderabad",
+  "theatres": [
+    {
+      "id": "amb-gachibowli",
+      "name": "AMB Cinemas: Gachibowli",
+      "area": "Gachibowli",
+      "formats": ["2D", "3D", "Laser", "Dolby Atmos"]
+    },
+    {
+      "id": "prasads-multiplex",
+      "name": "Prasads Multiplex: Hyderabad",
+      "area": "Khairatabad",
+      "formats": ["2D", "3D", "PCX Screen", "Dolby Atmos"]
+    },
+    {
+      "id": "aaa-ameerpet",
+      "name": "AAA Cinemas: Ameerpet",
+      "area": "Ameerpet",
+      "formats": ["2D", "3D", "LED Screen", "Dolby Atmos"]
+    },
+    {
+      "id": "pvr-nexus-kukatpally",
+      "name": "PVR: Nexus Mall, Kukatpally",
+      "area": "Kukatpally",
+      "formats": ["2D", "3D", "4DX", "IMAX 2D", "IMAX 3D"]
+    },
+    {
+      "id": "pvr-inorbit-cyberabad",
+      "name": "PVR: Inorbit, Cyberabad",
+      "area": "HITEC City",
+      "formats": ["2D", "3D", "4DX", "Dolby Atmos"]
+    },
+    {
+      "id": "pvr-preston-gachibowli",
+      "name": "PVR: Preston, Gachibowli",
+      "area": "Gachibowli",
+      "formats": ["2D", "3D", "Dolby Atmos"]
+    },
+    {
+      "id": "pvr-panjagutta",
+      "name": "PVR: Next Galleria, Panjagutta",
+      "area": "Panjagutta",
+      "formats": ["2D", "3D", "4DX"]
+    },
+    {
+      "id": "inox-gvk-one",
+      "name": "INOX: GVK One, Banjara Hills",
+      "area": "Banjara Hills",
+      "formats": ["2D", "3D", "Insignia"]
+    },
+    {
+      "id": "inox-gsm-mall",
+      "name": "INOX: GSM Mall, Hyderabad",
+      "area": "Madeenaguda",
+      "formats": ["2D", "3D", "Dolby Atmos"]
+    },
+    {
+      "id": "cinepolis-lulu",
+      "name": "Cinepolis: Lulu Mall, Hyderabad",
+      "area": "Kukatpally",
+      "formats": ["2D", "3D", "Dolby Atmos"]
+    },
+    {
+      "id": "cinepolis-dsl-virtue",
+      "name": "Cinepolis: DSL Virtue Mall, Uppal",
+      "area": "Uppal",
+      "formats": ["2D", "3D", "Dolby Atmos"]
+    },
+    {
+      "id": "sandhya-70mm",
+      "name": "Sandhya 70MM: RTC X Roads",
+      "area": "RTC X Roads",
+      "formats": ["2D", "3D", "Dolby Atmos"]
+    },
+    {
+      "id": "sudarshan-35mm",
+      "name": "Sudarshan 35MM: RTC X Roads",
+      "area": "RTC X Roads",
+      "formats": ["2D", "3D", "Dolby Atmos"]
+    },
+    {
+      "id": "devi-70mm",
+      "name": "Devi 70MM: RTC X Roads",
+      "area": "RTC X Roads",
+      "formats": ["2D", "Dolby Atmos"]
+    },
+    {
+      "id": "asian-mukta-a2-attapur",
+      "name": "Asian Mukta A2: Attapur",
+      "area": "Attapur",
+      "formats": ["2D", "3D", "Dolby Atmos"]
+    },
+    {
+      "id": "miraj-geeta-chandanagar",
+      "name": "Miraj Cinemas: Geeta, Chandanagar",
+      "area": "Chandanagar",
+      "formats": ["2D", "3D"]
+    },
+    {
+      "id": "shiva-parvathi-kphb",
+      "name": "Shiva Parvathi: Kukatpally",
+      "area": "Kukatpally",
+      "formats": ["2D", "Dolby Atmos"]
+    },
+    {
+      "id": "svc-tirumala",
+      "name": "SVC Tirumala: Secunderabad",
+      "area": "Secunderabad",
+      "formats": ["2D", "3D"]
+    },
+    {
+      "id": "mythri-sarath-city",
+      "name": "Allu Cinemas: Kokapet",
+      "area": "Kokapet",
+      "formats": ["2D", "3D", "Dolby Atmos"]
+    },
+    {
+      "id": "asian-m-cube-attapur",
+      "name": "Asian M Cube Mall: Attapur",
+      "area": "Attapur",
+      "formats": ["2D", "3D"]
+    }
+  ]
+}

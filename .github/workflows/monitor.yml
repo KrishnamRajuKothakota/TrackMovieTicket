@@ -1,0 +1,45 @@
+name: Monitor Hyderabad Movie Alerts
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-alerts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh Hyderabad / India movie catalog (if TMDB_API_KEY is set)
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python scripts/fetch_movies.py
+
+      - name: Check active alert transitions and dispatch notifications
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SHOWTIMES_FEED_URL: ${{ secrets.SHOWTIMES_FEED_URL }}
+        run: python scripts/check_alerts.py
+
+      - name: Commit updated data files if changed
+        run: |
+          if [ -n "$(git status --porcelain public/data/)" ]; then
+            git config user.name "cinema-alert-bot"
+            git config user.email "cinema-alert-bot@users.noreply.github.com"
+            git add public/data/
+            git commit -m "chore(monitor): update catalog and alert states"
+            git push
+          else
+            echo "No data changes."
+          fi
