@@ -1,7 +1,7 @@
 """Monitor saved Cinema alerts and dispatch notifications on booking open.
 
-Usage:
-    python scripts/check_alerts.py
+Protects free monthly API credits: skips external live showtime calls when
+there are zero alerts in 'monitoring' state.
 """
 
 from __future__ import annotations
@@ -25,16 +25,18 @@ def main() -> int:
 
     payload = json.loads(ALERTS_PATH.read_text(encoding="utf-8"))
     alerts = payload.get("alerts") or []
+    monitoring = [a for a in alerts if a.get("status") == "monitoring"]
     now_iso = datetime.now(timezone.utc).isoformat()
 
-    if not alerts:
+    if not monitoring:
         payload["lastCheckedAt"] = now_iso
-        payload["lastCheckSummary"] = "No active alerts"
+        payload["lastCheckSummary"] = "No active monitoring alerts (0 API credits used)"
         ALERTS_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print("No active alerts to monitor.")
+        print("No active monitoring alerts — skipped live API call.")
         return 0
 
-    snapshots, source_status = collect_snapshots()
+    active_titles = sorted({str(a.get("movieTitle", "")).strip() for a in monitoring if a.get("movieTitle")})
+    snapshots, source_status = collect_snapshots(active_movie_titles=active_titles)
     if not snapshots:
         payload["lastCheckedAt"] = now_iso
         payload["lastCheckSummary"] = f"Skipped: {source_status}"

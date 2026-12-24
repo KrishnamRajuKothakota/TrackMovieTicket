@@ -45,13 +45,36 @@ export function AlertFlowScreen({
   const [selectedTheatreIds, setSelectedTheatreIds] = useState<string[]>([]);
   const [validationError, setValidationError] = useState<string>('');
 
+  // Exact BMS-style per-language formats (never invent fake hardcoded formats)
+  const availableFormats = useMemo(() => {
+    if (language && movie.formatsByLanguage?.[language]) {
+      return movie.formatsByLanguage[language];
+    }
+    return movie.formats ?? [];
+  }, [language, movie.formatsByLanguage, movie.formats]);
+
   const availableDates = useMemo(() => getAvailableDatesForMovie(movie), [movie]);
 
+  // If live feed gives exact theatres per Language|Format, filter to those
   const movieTheatres = useMemo(() => {
-    const allowed = new Set(movie.theatres);
+    const lfKey = `${language}|${format}`;
+    const exactIds = movie.theatresByLanguageFormat?.[lfKey];
+    const targetIds = exactIds && exactIds.length > 0 ? exactIds : movie.theatres;
+    const allowed = new Set(targetIds);
     const filtered = allTheatres.filter((t) => allowed.has(t.id));
-    return filtered.length > 0 ? filtered : allTheatres;
-  }, [movie.theatres, allTheatres]);
+    if (filtered.length > 0) return filtered;
+
+    // Support dynamic theatre names/IDs returned by live Apify/SerpAPI feeds
+    if (targetIds.length > 0) {
+      return targetIds.map((id) => ({
+        id,
+        name: id,
+        area: 'Hyderabad',
+        formats: [],
+      }));
+    }
+    return allTheatres;
+  }, [language, format, movie.theatresByLanguageFormat, movie.theatres, allTheatres]);
 
   const selectedTheatres = useMemo<AlertTheatreSelection[]>(
     () =>
@@ -61,6 +84,16 @@ export function AlertFlowScreen({
         .map((t) => ({ id: t.id, name: t.name })),
     [selectedTheatreIds, movieTheatres]
   );
+
+  const handleSelectLanguage = (lang: string) => {
+    setLanguage(lang);
+    setValidationError('');
+    const nextFormats = movie.formatsByLanguage?.[lang] ?? movie.formats ?? [];
+    if (format && !nextFormats.includes(format)) {
+      setFormat('');
+      setSelectedTheatreIds([]);
+    }
+  };
 
   const toggleTheatre = (theatreId: string) => {
     setValidationError('');
@@ -171,7 +204,6 @@ export function AlertFlowScreen({
           </span>
         </div>
 
-        {/* Minimal 5-segment progress indicator */}
         <div className="grid grid-cols-5 gap-1.5">
           {[1, 2, 3, 4, 5].map((idx) => (
             <div
@@ -185,6 +217,8 @@ export function AlertFlowScreen({
 
         <p className="mt-4 truncate text-[12px] font-medium text-[#9B9CA4]">
           {movie.title}
+          {step >= 2 && language ? ` · ${language}` : ''}
+          {step >= 3 && format ? ` · ${format}` : ''}
         </p>
         <h2 className="mt-0.5 text-[22px] font-semibold tracking-tight text-[#F4F2EE]">
           {STEP_LABELS[step]}
@@ -198,52 +232,65 @@ export function AlertFlowScreen({
           <div className="space-y-2.5">
             {movie.languages.map((lang) => {
               const active = language === lang;
+              const langFormats = movie.formatsByLanguage?.[lang];
               return (
                 <button
                   key={lang}
                   type="button"
-                  onClick={() => {
-                    setLanguage(lang);
-                    setValidationError('');
-                  }}
-                  className={`flex w-full items-center justify-between rounded-2xl border px-4 py-4 text-left text-[15px] font-medium transition ${
+                  onClick={() => handleSelectLanguage(lang)}
+                  className={`flex w-full items-center justify-between rounded-2xl border px-4 py-4 text-left transition ${
                     active
                       ? 'border-[#E5A93B] bg-[#E5A93B]/12 text-white'
                       : 'border-white/[0.08] bg-[#13151B] text-[#D8D6D0] hover:border-white/20 hover:bg-[#191C24]'
                   }`}
                 >
-                  <span>{lang}</span>
-                  {active && <Check className="h-4.5 w-4.5 text-[#E5A93B]" />}
+                  <div className="min-w-0 pr-2">
+                    <p className="text-[15px] font-medium">{lang}</p>
+                    {langFormats && langFormats.length > 0 && (
+                      <p className="mt-0.5 truncate text-[12px] text-[#8B8C94]">
+                        {langFormats.join(' · ')}
+                      </p>
+                    )}
+                  </div>
+                  {active && <Check className="h-4.5 w-4.5 shrink-0 text-[#E5A93B]" />}
                 </button>
               );
             })}
           </div>
         )}
 
-        {/* Step 2: Format Selection */}
+        {/* Step 2: Format Selection (strictly filtered for selected language) */}
         {step === 2 && (
           <div className="space-y-2.5">
-            {movie.formats.map((fmt) => {
-              const active = format === fmt;
-              return (
-                <button
-                  key={fmt}
-                  type="button"
-                  onClick={() => {
-                    setFormat(fmt);
-                    setValidationError('');
-                  }}
-                  className={`flex w-full items-center justify-between rounded-2xl border px-4 py-4 text-left text-[15px] font-medium transition ${
-                    active
-                      ? 'border-[#E5A93B] bg-[#E5A93B]/12 text-white'
-                      : 'border-white/[0.08] bg-[#13151B] text-[#D8D6D0] hover:border-white/20 hover:bg-[#191C24]'
-                  }`}
-                >
-                  <span>{fmt}</span>
-                  {active && <Check className="h-4.5 w-4.5 text-[#E5A93B]" />}
-                </button>
-              );
-            })}
+            {availableFormats.length === 0 ? (
+              <div className="rounded-2xl border border-white/[0.08] bg-[#13151B] p-5 text-[13px] leading-relaxed text-[#9B9CA4]">
+                No live format data is available yet for <strong className="text-white">{movie.title}</strong> ({language}).
+                TMDB does not publish real-time cinema formats — add <code className="text-[#E5A93B]">APIFY_TOKEN</code> or <code className="text-[#E5A93B]">SERPAPI_API_KEY</code> in GitHub Secrets to pull live BookMyShow/Google Showtimes formats automatically.
+              </div>
+            ) : (
+              availableFormats.map((fmt) => {
+                const active = format === fmt;
+                return (
+                  <button
+                    key={fmt}
+                    type="button"
+                    onClick={() => {
+                      setFormat(fmt);
+                      setSelectedTheatreIds([]);
+                      setValidationError('');
+                    }}
+                    className={`flex w-full items-center justify-between rounded-2xl border px-4 py-4 text-left text-[15px] font-medium transition ${
+                      active
+                        ? 'border-[#E5A93B] bg-[#E5A93B]/12 text-white'
+                        : 'border-white/[0.08] bg-[#13151B] text-[#D8D6D0] hover:border-white/20 hover:bg-[#191C24]'
+                    }`}
+                  >
+                    <span>{fmt}</span>
+                    {active && <Check className="h-4.5 w-4.5 text-[#E5A93B]" />}
+                  </button>
+                );
+              })
+            )}
           </div>
         )}
 

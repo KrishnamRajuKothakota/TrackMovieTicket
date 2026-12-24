@@ -7,14 +7,18 @@ export interface Movie {
   title: string;
   status: MovieStatus;
   releaseDate: string; // YYYY-MM-DD
-  dayOffset?: number; // Used only for keeping sample catalog relative to today
+  dayOffset?: number;
   languages: string[];
-  formats: string[];
+  formats: string[]; // Union of all real formats across languages (empty if unknown)
+  formatsByLanguage?: Record<string, string[]>; // Exact BMS-style mapping: language -> formats[]
+  theatresByLanguageFormat?: Record<string, string[]>; // Optional "Language|Format" -> theatre IDs[]
+  formatSource?: 'live' | 'verified' | 'tmdb_only';
   duration?: string;
   certificate?: string;
   posterUrl: string | null;
   accent?: string;
   bmsQuery?: string;
+  bmsUrl?: string;
   districtQuery?: string;
   theatres: string[]; // Theatre IDs
   availableDates?: string[]; // Optional explicit YYYY-MM-DD list from live feed
@@ -23,7 +27,7 @@ export interface Movie {
 export interface MovieCatalog {
   city: string;
   updatedAt: string;
-  source: 'sample' | 'tmdb' | 'hybrid' | string;
+  source: 'live_apify' | 'live_serpapi' | 'live_feed' | 'tmdb' | 'verified_hyderabad' | 'hybrid' | string;
   note?: string;
   movies: Movie[];
 }
@@ -60,6 +64,7 @@ export interface AlertRule {
   status: 'monitoring' | 'triggered';
   createdAt: string;
   triggeredAt?: string | null;
+  bmsUrl?: string;
 }
 
 export interface AlertsFilePayload {

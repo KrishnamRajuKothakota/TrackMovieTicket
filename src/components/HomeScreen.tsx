@@ -54,6 +54,7 @@ function MovieRow({
               <span className="text-white/20">•</span>
               <span className="truncate text-[#8B8C94]">
                 {movie.formats.slice(0, 3).join(', ')}
+                {movie.formats.length > 3 ? ` +${movie.formats.length - 3}` : ''}
               </span>
             </>
           )}
@@ -140,9 +141,15 @@ export function HomeScreen({
       </section>
 
       <footer className="pt-2 text-center text-[11px] leading-relaxed text-[#64666E]">
-        {source === 'tmdb'
-          ? 'Live India / Hyderabad catalog via TMDB'
-          : 'Hyderabad listings (as of 24 Dec 2026) · Add TMDB_API_KEY in GitHub Secrets for auto-refresh.'}
+        {source === 'live_apify'
+          ? 'Live Hyderabad BookMyShow data (via Apify)'
+          : source === 'live_serpapi'
+          ? 'Live Hyderabad Google Showtimes data (via SerpAPI)'
+          : source === 'live_feed'
+          ? 'Live Hyderabad showtimes feed'
+          : source === 'tmdb'
+          ? 'Live India movies via TMDB · Add APIFY_TOKEN or SERPAPI_API_KEY for real-time Hyderabad formats & tickets'
+          : 'Hyderabad listings (as of 24 Dec 2026) · Add APIFY_TOKEN or SERPAPI_API_KEY for real-time BMS data'}
       </footer>
     </div>
   );

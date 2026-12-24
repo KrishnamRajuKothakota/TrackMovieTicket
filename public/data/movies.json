@@ -1,8 +1,8 @@
 {
   "city": "Hyderabad",
-  "updatedAt": "2026-12-24T16:00:00+05:30",
+  "updatedAt": "2026-12-24T16:25:00+05:30",
   "source": "verified_hyderabad",
-  "note": "Real Hyderabad theatrical listings as of 24 Dec 2026. Add a free TMDB_API_KEY GitHub Secret for automatic daily updates.",
+  "note": "Verified Hyderabad listings as of 24 Dec 2026. Add APIFY_TOKEN or SERPAPI_API_KEY in GitHub Secrets for automatic real-time formats and ticket-open tracking.",
   "movies": [
     {
       "id": "avengers-doomsday",
@@ -11,6 +11,13 @@
       "releaseDate": "2026-12-18",
       "languages": ["English", "Telugu", "Hindi", "Tamil"],
       "formats": ["2D", "3D", "Infinity Vision", "4DX 3D", "Dolby Cinema"],
+      "formatsByLanguage": {
+        "English": ["2D", "3D", "Infinity Vision", "4DX 3D", "Dolby Cinema"],
+        "Telugu": ["2D", "3D", "Dolby Cinema"],
+        "Hindi": ["2D", "3D", "4DX 3D"],
+        "Tamil": ["2D", "3D"]
+      },
+      "formatSource": "verified",
       "posterUrl": null,
       "accent": "#3C8D5B",
       "bmsQuery": "Avengers Doomsday Hyderabad",
@@ -34,7 +41,12 @@
       "status": "now_showing",
       "releaseDate": "2026-12-18",
       "languages": ["English", "Hindi"],
-      "formats": ["2D", "IMAX 2D", "4DX", "Dolby Atmos"],
+      "formats": ["2D", "IMAX 2D", "4DX", "ICE", "PXL"],
+      "formatsByLanguage": {
+        "English": ["2D", "IMAX 2D", "4DX", "ICE", "PXL"],
+        "Hindi": ["2D", "4DX"]
+      },
+      "formatSource": "verified",
       "posterUrl": null,
       "accent": "#C98B2B",
       "bmsQuery": "Dune Part Three Hyderabad",
@@ -57,6 +69,12 @@
       "releaseDate": "2026-12-24",
       "languages": ["Hindi", "Telugu", "Tamil"],
       "formats": ["2D", "Dolby Cinema 2D", "4DX", "EPIQ"],
+      "formatsByLanguage": {
+        "Hindi": ["2D", "Dolby Cinema 2D", "4DX", "EPIQ"],
+        "Telugu": ["2D", "EPIQ"],
+        "Tamil": ["2D"]
+      },
+      "formatSource": "verified",
       "posterUrl": null,
       "accent": "#B84747",
       "bmsQuery": "King Hyderabad",
@@ -82,6 +100,10 @@
       "releaseDate": "2026-12-24",
       "languages": ["Telugu"],
       "formats": ["2D", "Dolby Atmos"],
+      "formatsByLanguage": {
+        "Telugu": ["2D", "Dolby Atmos"]
+      },
+      "formatSource": "verified",
       "posterUrl": null,
       "accent": "#D49B35",
       "bmsQuery": "Dada Hyderabad",
@@ -108,6 +130,11 @@
       "releaseDate": "2026-12-24",
       "languages": ["Malayalam", "Telugu"],
       "formats": ["2D"],
+      "formatsByLanguage": {
+        "Malayalam": ["2D"],
+        "Telugu": ["2D"]
+      },
+      "formatSource": "verified",
       "posterUrl": null,
       "accent": "#3B7EA1",
       "bmsQuery": "Athimanoharam Hyderabad",
@@ -129,6 +156,10 @@
       "releaseDate": "2026-12-25",
       "languages": ["Telugu"],
       "formats": ["2D"],
+      "formatsByLanguage": {
+        "Telugu": ["2D"]
+      },
+      "formatSource": "verified",
       "posterUrl": null,
       "accent": "#6E60A8",
       "bmsQuery": "Reality Hyderabad",
@@ -152,6 +183,13 @@
       "releaseDate": "2026-12-31",
       "languages": ["English", "Telugu", "Hindi", "Tamil"],
       "formats": ["2D", "3D", "IMAX 2D", "4DX"],
+      "formatsByLanguage": {
+        "English": ["2D", "3D", "IMAX 2D", "4DX"],
+        "Telugu": ["2D", "3D"],
+        "Hindi": ["2D", "3D", "4DX"],
+        "Tamil": ["2D", "3D"]
+      },
+      "formatSource": "verified",
       "posterUrl": null,
       "accent": "#4F8A6B",
       "bmsQuery": "Jumanji Open World Hyderabad",
@@ -175,6 +213,14 @@
       "releaseDate": "2027-01-01",
       "languages": ["Telugu", "Hindi", "Tamil", "Kannada", "Malayalam"],
       "formats": ["2D", "Dolby Atmos"],
+      "formatsByLanguage": {
+        "Telugu": ["2D", "Dolby Atmos"],
+        "Hindi": ["2D"],
+        "Tamil": ["2D"],
+        "Kannada": ["2D"],
+        "Malayalam": ["2D"]
+      },
+      "formatSource": "verified",
       "posterUrl": null,
       "accent": "#B55D3C",
       "bmsQuery": "Mysaa Hyderabad",
@@ -200,6 +246,10 @@
       "releaseDate": "2027-01-01",
       "languages": ["Telugu"],
       "formats": ["2D"],
+      "formatsByLanguage": {
+        "Telugu": ["2D"]
+      },
+      "formatSource": "verified",
       "posterUrl": null,
       "accent": "#2E8A87",
       "bmsQuery": "VISA Vintara Saradaga Hyderabad",

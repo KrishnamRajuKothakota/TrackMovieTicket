@@ -5,6 +5,7 @@ from __future__ import annotations
 import unittest
 
 from alert_engine import ShowtimeSnapshot, evaluate_alerts, format_alert_message
+from providers import normalize_apify_bms_records
 
 
 def _make_alert(theatre_states=None, notified=None):
@@ -146,6 +147,53 @@ class TestAlertEngine(unittest.TestCase):
         ]
         _, triggered = evaluate_alerts(alerts, snaps)
         self.assertEqual(len(triggered), 1)
+
+    def test_apify_bms_normalizer_builds_per_language_formats(self):
+        records = [
+            {
+                "event_title": "Avengers: Doomsday",
+                "event_code": "ET00999999",
+                "event_language": "English",
+                "event_format": "4DX-3D",
+                "venue_chain": "PVR: Inorbit, Cyberabad",
+                "date_text": "2026-12-24",
+                "time_text": "07:15 PM",
+                "session_id": "s1",
+            },
+            {
+                "event_title": "Avengers: Doomsday",
+                "event_code": "ET00999999",
+                "event_language": "English",
+                "event_format": "IMAX 2D",
+                "venue_chain": "Prasads Multiplex: Hyderabad",
+                "date_text": "2026-12-24",
+                "time_text": "09:00 PM",
+                "session_id": "s2",
+            },
+            {
+                "event_title": "Avengers: Doomsday",
+                "event_code": "ET00999999",
+                "event_language": "Telugu",
+                "event_format": "2D",
+                "venue_chain": "AMB Cinemas: Gachibowli",
+                "date_text": "2026-12-24",
+                "time_text": "06:30 PM",
+                "session_id": "s3",
+            },
+        ]
+
+        movies, snapshots, theatres = normalize_apify_bms_records(records)
+        self.assertEqual(len(movies), 1)
+        m = movies[0]
+        self.assertEqual(m["formatsByLanguage"]["English"], ["4DX 3D", "IMAX 2D"])
+        self.assertEqual(m["formatsByLanguage"]["Telugu"], ["2D"])
+        self.assertEqual(
+            m["theatresByLanguageFormat"]["English|IMAX 2D"],
+            ["prasads-multiplex-hyderabad"],
+        )
+        self.assertEqual(len(snapshots), 3)
+        self.assertTrue(all(s.status == "open" for s in snapshots))
+        self.assertEqual(len(theatres), 3)
 
 
 if __name__ == "__main__":
