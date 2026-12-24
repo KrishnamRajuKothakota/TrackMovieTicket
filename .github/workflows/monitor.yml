@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   check-alerts:
@@ -32,7 +33,9 @@ jobs:
           SHOWTIMES_FEED_URL: ${{ secrets.SHOWTIMES_FEED_URL }}
         run: python scripts/check_alerts.py
 
-      - name: Commit updated data files if changed
+      - name: Commit updated data files and redeploy Pages if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$(git status --porcelain public/data/)" ]; then
             git config user.name "cinema-alert-bot"
@@ -40,6 +43,7 @@ jobs:
             git add public/data/
             git commit -m "chore(monitor): update catalog and alert states"
             git push
+            gh workflow run deploy.yml --ref main
           else
             echo "No data changes."
           fi

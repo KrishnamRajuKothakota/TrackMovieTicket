@@ -1,5 +1,9 @@
 """Fetch live India / Hyderabad movie listings via the official free TMDB API.
 
+Supports both:
+  - TMDB v3 API Key (32-char hex string passed as ?api_key=...)
+  - TMDB v4 API Read Access Token (JWT starting with "eyJ", passed as Bearer token)
+
 When TMDB_API_KEY is not set, preserves the existing catalog file cleanly.
 Strictly filters:
   - Now Showing: currently playing in region IN
@@ -10,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -32,28 +37,40 @@ LANG_NAMES = {
 ACCENTS = ["#D49B35", "#3B7EA1", "#4F8A6B", "#9E4B5A", "#6E60A8", "#B55D3C", "#2E8A87"]
 
 
-def _tmdb_get(endpoint: str, api_key: str, params: dict[str, str]) -> dict:
-    query = urllib.parse.urlencode({"api_key": api_key, "region": "IN", **params})
-    url = f"https://api.themoviedb.org/3/{endpoint}?{query}"
-    req = urllib.request.Request(url, headers={"User-Agent": "CinemaPersonalApp/1.0"})
+def _tmdb_get(endpoint: str, secret: str, params: dict[str, str]) -> dict:
+    is_bearer = secret.startswith("eyJ")
+    query_params = {"region": "IN", **params}
+    if not is_bearer:
+        query_params["api_key"] = secret
+
+    url = f"https://api.themoviedb.org/3/{endpoint}?{urllib.parse.urlencode(query_params)}"
+    headers = {"User-Agent": "CinemaPersonalApp/1.0", "Accept": "application/json"}
+    if is_bearer:
+        headers["Authorization"] = f"Bearer {secret}"
+
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=15) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
 def _languages_for_movie(original_lang: str) -> list[str]:
-    primary = LANG_NAMES.get(original_lang, "Telugu")
+    primary = LANG_NAMES.get(original_lang, original_lang.upper() if original_lang else "Telugu")
     langs = [primary]
-    for fallback in ("Telugu", "Hindi", "Tamil"):
-        if fallback not in langs and original_lang in ("te", "hi", "ta"):
-            langs.append(fallback)
+    if original_lang in ("te", "hi", "ta", "en"):
+        for extra in ("Telugu", "Hindi"):
+            if extra not in langs and original_lang == "en":
+                langs.append(extra)
     return langs
 
 
 def main() -> int:
-    api_key = os.getenv("TMDB_API_KEY", "").strip()
-    if not api_key:
+    secret = os.getenv("TMDB_API_KEY", "").strip()
+    if not secret:
         print("TMDB_API_KEY not set — keeping existing public/data/movies.json unchanged.")
         return 0
+
+    auth_mode = "Bearer token (v4)" if secret.startswith("eyJ") else "API key (v3)"
+    print(f"Fetching live India movie listings from TMDB using {auth_mode}...")
 
     try:
         theatres_data = json.loads(THEATRES_PATH.read_text(encoding="utf-8"))
@@ -63,19 +80,58 @@ def main() -> int:
 
     today_ist = datetime.now(IST).date()
     max_upcoming = today_ist + timedelta(days=10)
+    print(f"Window (IST): today={today_ist}, upcoming_until={max_upcoming}")
 
     try:
-        now_res = _tmdb_get("movie/now_playing", api_key, {"page": "1"})
-        up_res = _tmdb_get("movie/upcoming", api_key, {"page": "1"})
+        now_pages: list[dict] = []
+        for page in (1, 2):
+            res = _tmdb_get("movie/now_playing", secret, {"page": str(page)})
+            now_pages.extend(res.get("results", []))
+
+        up_pages: list[dict] = []
+        for page in (1, 2, 3):
+            res = _tmdb_get(
+                "discover/movie",
+                secret,
+                {
+                    "page": str(page),
+                    "primary_release_date.gte": str(today_ist),
+                    "primary_release_date.lte": str(max_upcoming),
+                    "sort_by": "popularity.desc",
+                    "with_release_type": "2|3",
+                },
+            )
+            up_pages.extend(res.get("results", []))
+            if page >= int(res.get("total_pages", 1)):
+                break
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")[:300]
+        print(f"ERROR: TMDB HTTP {exc.code}: {body}", file=sys.stderr)
+        return 1
     except urllib.error.URLError as exc:
-        print(f"TMDB fetch failed gracefully: {exc}")
+        print(f"TMDB network error (keeping existing catalog): {exc}", file=sys.stderr)
         return 0
 
     seen_ids: set[str] = set()
     movies: list[dict] = []
+    now_count = 0
+    up_count = 0
 
-    for idx, item in enumerate(now_res.get("results", [])[:12]):
+    # Prioritize Telugu, Hindi, Tamil, English, Malayalam, Kannada
+    priority_langs = {"te": 0, "hi": 1, "en": 2, "ta": 3, "ml": 4, "kn": 5}
+    now_sorted = sorted(
+        now_pages,
+        key=lambda m: (priority_langs.get(m.get("original_language", ""), 9), -float(m.get("popularity", 0))),
+    )
+
+    for idx, item in enumerate(now_sorted):
+        if now_count >= 14:
+            break
         mid = f"tmdb-{item['id']}"
+        if mid in seen_ids:
+            continue
+        if item.get("original_language", "") not in priority_langs:
+            continue
         release_str = (item.get("release_date") or str(today_ist)).strip()
         seen_ids.add(mid)
         poster = (
@@ -98,10 +154,20 @@ def main() -> int:
                 "theatres": default_theatre_ids[:12],
             }
         )
+        now_count += 1
 
-    for idx, item in enumerate(up_res.get("results", [])):
+    up_sorted = sorted(
+        up_pages,
+        key=lambda m: (m.get("release_date") or "9999-99-99", priority_langs.get(m.get("original_language", ""), 9)),
+    )
+
+    for idx, item in enumerate(up_sorted):
+        if up_count >= 14:
+            break
         mid = f"tmdb-{item['id']}"
         if mid in seen_ids:
+            continue
+        if item.get("original_language", "") not in priority_langs:
             continue
         release_str = (item.get("release_date") or "").strip()
         try:
@@ -132,9 +198,10 @@ def main() -> int:
                 "theatres": default_theatre_ids[:12],
             }
         )
+        up_count += 1
 
     if not movies:
-        print("TMDB returned 0 matching Hyderabad/IN movies — keeping previous file.")
+        print("TMDB returned 0 matching movies — keeping existing public/data/movies.json.")
         return 0
 
     output = {
@@ -145,7 +212,7 @@ def main() -> int:
         "movies": movies,
     }
     MOVIES_PATH.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Updated {MOVIES_PATH} with {len(movies)} movies from TMDB.")
+    print(f"Updated {MOVIES_PATH}: {now_count} now_showing, {up_count} upcoming.")
     return 0
 
 
